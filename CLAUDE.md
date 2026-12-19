@@ -7,7 +7,7 @@
 
 ## 技術スタック
 
-- Ruby 3.3.6 / Rails 7.1.x
+- Ruby 3.3.6 / Rails 8.1.x
 - importmap-rails + Tailwind CSS 4 (tailwindcss-rails)
 - Turbo (turbo-rails)
 - DB未使用（SQLite3 は dev/test 設定のみ、PostgreSQL は production 設定のみ）
@@ -39,7 +39,7 @@ bin/rails tailwindcss:build       # Tailwind CSS ビルド（単発）
 
 - Node.js は不要（importmap + tailwindcss-rails はNode非依存）
 - `Procfile` / `Procfile.dev` は存在しない。サーバーとTailwind watchは別ターミナルで起動する
-- テストはMinitest（78件）
+- テストはMinitest（80件）
 
 ## ディレクトリ構成（主要部分）
 

@@ -3,7 +3,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby '3.3.6'
 
-gem 'rails', '~> 7.1.0'
+gem 'rails', '~> 8.1.4'
 gem 'puma', '>= 6.0'
 gem 'tailwindcss-rails'
 gem 'sprockets-rails'
@@ -33,7 +33,7 @@ gem 'tzinfo-data', platforms: [:windows, :jruby]
 gem 'prawn'
 gem 'prawn-table'
 
-gem 'rails-i18n', '~> 7.0'
+gem 'rails-i18n', '~> 8.0'
 gem 'minitest', '~> 5.0'
 
 # OGP・SEO

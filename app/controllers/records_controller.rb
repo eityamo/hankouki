@@ -12,7 +12,7 @@ class RecordsController < ApplicationController
         type: 'application/pdf',
         disposition: 'inline'
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   rescue => e
     Rails.logger.error("PDF generation failed: #{e.message}")

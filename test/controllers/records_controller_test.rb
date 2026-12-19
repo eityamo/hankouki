@@ -57,7 +57,7 @@ class RecordsControllerTest < ActionDispatch::IntegrationTest
         remark: ""
       }
     }
-    assert_response :unprocessable_entity
+    assert_response :unprocessable_content
     assert_select "form"
   end
 

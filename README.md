@@ -5,7 +5,7 @@
 
 ## 技術スタック
 
-- Ruby 3.3.6 / Rails 7.1
+- Ruby 3.3.6 / Rails 8.1
 - Puma 7
 - importmap-rails（Node.js 不要）
 - Tailwind CSS 4（tailwindcss-rails）

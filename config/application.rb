@@ -1,6 +1,15 @@
 require_relative "boot"
 
-require "rails/all"
+require "rails"
+# 未使用の Active Storage / Action Mailbox / Action Text は読み込まない
+# （config/storage.yml が不要になり、公開ルートや脆弱性の対象も減る）
+require "active_record/railtie"
+require "action_controller/railtie"
+require "action_view/railtie"
+require "action_mailer/railtie"
+require "active_job/railtie"
+require "action_cable/engine"
+require "rails/test_unit/railtie"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -9,7 +18,7 @@ Bundler.require(*Rails.groups)
 module HankoukiTodoke
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.1
+    config.load_defaults 8.1
 
     config.generators do |g|
       g.skip_routes true
