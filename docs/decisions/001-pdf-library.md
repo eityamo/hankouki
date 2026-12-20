@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [ADR-002](002-static-site-on-cloudflare-pages.md)
 
 ## Context
 

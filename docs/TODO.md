@@ -2,10 +2,12 @@
 
 ## 設定 / インフラ
 
-- [ ] **Cloudflare デプロイ手順の確定・記載**
+- [ ] **スマホ実機とアプリ内ブラウザ（LINE など）での PDF 表示確認**
 
 ## 完了済み
 
+- [x] **Cloudflare デプロイ手順の確定・記載**
+- [x] **Rails 版を廃止し、Cloudflare Pages の静的サイトへ移行**
 - [x] **モバイルレスポンシブの確認・改善**
 - [x] **画像最適化（WebP対応）**
 - [x] **favicon / manifest.json 追加（PWA基本対応）**

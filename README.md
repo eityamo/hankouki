@@ -1,65 +1,33 @@
 # 反抗期届
 
-フォーム入力から「反抗期届」のPDFを生成するWebアプリケーション。
-多言語対応（日本語 / English / 中文）。
+フォーム入力から「反抗期届」の PDF を生成する Web アプリ。日本語 / English / 中文に対応。
 
-## 技術スタック
+https://hankouki.pages.dev
 
-- Ruby 3.3.6 / Rails 7.1
-- Puma 7
-- importmap-rails（Node.js 不要）
-- Tailwind CSS 4（tailwindcss-rails）
-- Turbo（turbo-rails）
-- SQLite3（開発・テスト） / PostgreSQL（本番）
-- PDF生成: Prawn / Prawn-Table
-- デプロイ: Cloudflare（Docker）
-
-## 必要な環境
-
-- Ruby 3.3.6
-- Bundler 2.5+
-- SQLite3
-
-Node.js は不要です。
+Cloudflare Pages だけで動く静的サイトで、サーバーも DB もない。PDF はブラウザ内で作るため、入力内容は外部に送信されない。
 
 ## セットアップ
 
-```bash
-# リポジトリをクローン
-git clone https://github.com/eityamo/Notification.git
-cd Notification
-
-# gem のインストール
-bundle install
-
-# データベースの作成・マイグレーション
-bin/rails db:create
-bin/rails db:migrate
-```
-
-## 開発サーバーの起動
-
-ターミナルを2つ使います。
+Node.js 22 以上と Python 3（フォント生成用）が必要。
 
 ```bash
-# ターミナル1: Rails サーバー
-bin/rails server
+git clone https://github.com/eityamo/hankouki.git
+cd hankouki
+npm ci
+npm run fonts    # PDF 用フォントを .cache/ に生成（初回と、PDF の固定文言を変えたとき）
 ```
+
+## コマンド
 
 ```bash
-# ターミナル2: Tailwind CSS のウォッチビルド
-bin/rails tailwindcss:watch
+npm run dev      # ビルドして Cloudflare Pages のローカル環境で確認
+npm run build    # dist/ に出力
+npm test         # PDF の描画位置・字形・翻訳キーのテスト
+npm run deploy   # ビルド・テスト後に本番へ公開（要 npx wrangler login）
 ```
 
-http://localhost:3000 でアクセスできます。
+公開 URL を変える場合は `SITE_URL`、Google アナリティクスを使う場合は `GA_TRACKING_ID` をビルド時の環境変数で指定する。
 
-## テスト
+## ライセンス
 
-```bash
-bin/rails test
-```
-
-## デプロイ（Cloudflare）
-
-`Dockerfile` / `entrypoint.sh` を使用して Docker コンテナとしてデプロイします。
-ローカル開発では Docker は使用しません。
+フォントは SIL OFL 1.1（`licenses/`）。
