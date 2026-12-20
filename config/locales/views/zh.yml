@@ -18,6 +18,13 @@ zh:
     error_500_message: "抱歉，服务器发生了错误。"
     back_to_home: "返回首页"
     error_title: "输入中有%{count}个错误"
+  static:
+    pdf_ready: "PDF 已生成。"
+    pdf_open: "打开 PDF"
+    pdf_download: "下载 PDF"
+    blank: "%{field}不能为空"
+    unsupported_chars: "包含 PDF 无法使用的字符：%{chars}"
+    noscript: "请启用 JavaScript 以生成 PDF。"
   records:
     new:
       title: "獨立宣言"

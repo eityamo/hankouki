@@ -1,0 +1,21 @@
+{
+  "name": "hankouki-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fonts": "node scripts/fonts.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "dev": "npm run build && wrangler pages dev",
+    "deploy": "npm run build && npm test && wrangler pages deploy --project-name hankouki --branch main"
+  },
+  "devDependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "pdf-lib": "^1.17.1",
+    "tailwindcss": "^4.3.5",
+    "wrangler": "^4.176.0",
+    "yaml": "^2.9.1"
+  }
+}

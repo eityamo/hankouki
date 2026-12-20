@@ -18,6 +18,13 @@ en:
     error_500_message: "Sorry, something went wrong on our end."
     back_to_home: "Back to home"
     error_title: "%{count} error(s) found"
+  static:
+    pdf_ready: "Your PDF is ready."
+    pdf_open: "Open PDF"
+    pdf_download: "Download PDF"
+    blank: "%{field} can't be blank"
+    unsupported_chars: "These characters cannot be used in the PDF: %{chars}"
+    noscript: "Please enable JavaScript to create the PDF."
   records:
     new:
       title: "LITTLE REBELLION"

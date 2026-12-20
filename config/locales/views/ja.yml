@@ -18,6 +18,13 @@ ja:
     error_500_message: "申し訳ございません。サーバーでエラーが発生しました。"
     back_to_home: "トップページに戻る"
     error_title: "入力に%{count}件のエラーがあります"
+  static:
+    pdf_ready: "PDFを作成しました。"
+    pdf_open: "PDFを開く"
+    pdf_download: "PDFをダウンロード"
+    blank: "%{field}を入力してください"
+    unsupported_chars: "PDFに使えない文字が含まれています: %{chars}"
+    noscript: "PDFの作成にはJavaScriptを有効にしてください。"
   records:
     new:
       title: "届け、反抗期"

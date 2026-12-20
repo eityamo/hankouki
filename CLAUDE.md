@@ -35,9 +35,19 @@ bin/rails assets:precompile
 bin/rails tailwindcss:build       # Tailwind CSS ビルド（単発）
 ```
 
+## 静的サイト版（site/）
+
+Cloudflare Pages で公開する版。Rails とは独立した Node.js プロジェクトで、PDF はブラウザ内で生成する（詳細は `site/README.md`）。
+
+```bash
+cd site && npm ci && npm run build && npm test
+```
+
+- 翻訳と画像は Rails 版と共用（`config/locales`・`app/assets`）。PDF のレイアウトを変えるときは両方を直す
+
 ## 注意事項
 
-- Node.js は不要（importmap + tailwindcss-rails はNode非依存）
+- Rails 版に Node.js は不要（importmap + tailwindcss-rails はNode非依存）。`site/` のみ Node.js を使う
 - `Procfile` / `Procfile.dev` は存在しない。サーバーとTailwind watchは別ターミナルで起動する
 - テストはMinitest（80件）
 
