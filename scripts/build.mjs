@@ -11,8 +11,7 @@ const site = {
   url: (process.env.SITE_URL || "https://hankouki.pages.dev").replace(/\/$/, ""),
   ga: process.env.GA_TRACKING_ID || "",
   twitterHandle: "@eityamo",
-  twitterUrl: "https://twitter.com/eityamo",
-  facebookUrl: "https://www.facebook.com/eiji.yukihiro.1",
+  xUrl: "https://x.com/eityamo",
 };
 const hash = (data) => createHash("sha256").update(data).digest("hex").slice(0, 10);
 const write = (path, data) => {

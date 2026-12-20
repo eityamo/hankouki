@@ -34,8 +34,7 @@ function footer(t, locale, site) {
   <ul>
     ${link(`/${locale}/terms`, t.defaults.terms)}
     ${link(`/${locale}/privacy_policy`, t.defaults.privacy)}
-    ${link(site.twitterUrl, t.defaults.twitter, true)}
-    ${link(site.facebookUrl, t.defaults.facebook, true)}
+    ${link(site.xUrl, t.defaults.x, true)}
   </ul>
 </footer>`;
 }
