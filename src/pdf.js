@@ -1,5 +1,6 @@
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb } from "pdf-lib";
+import { circlePath, roundRectPath } from "./circles.js";
 import { formatDate } from "./dates.js";
 import { layout } from "./layout.js";
 
@@ -73,7 +74,7 @@ export class FontBook {
 
 const clean = (s) => String(s ?? "").replace(/\r\n?/g, "\n").replace(/\t/g, " ");
 
-export async function planPdf({ input, strings, locale, today, fonts }) {
+export async function planPdf({ input, strings, locale, today, fonts, mask }) {
   const values = { ...input, myname: clean(input.myname), yourname: clean(input.yourname), remark: clean(input.remark), stamp: clean(input.stamp).trim() };
   const t = strings[locale];
   const fixed = Object.values(t).join("");
@@ -105,10 +106,23 @@ export async function planPdf({ input, strings, locale, today, fonts }) {
   const ops = layout({
     input: values, t, today,
     formatDate: (d) => formatDate(d, locale),
-    hand,
+    hand, mask,
     measure: (f, s) => fonts.measure(family(f), s),
   });
   return ops.map((o) => (o.font ? { ...o, font: family(o.font) } : o));
+}
+
+// シェア用の画像の描画命令。伏せる項目は、配置を計算する前に値ごと取り除く
+export async function planImage({ input, mask, host, ...rest }) {
+  const shown = { ...input };
+  if (mask.personal) Object.assign(shown, { myname: "", old: "", stamp: "", yourname: "" });
+  if (mask.remark) shown.remark = "";
+  const ops = await planPdf({ ...rest, input: shown, mask });
+  const missing = await rest.fonts.prepare("light", host);
+  if (missing.length > 0) throw new UnsupportedCharactersError(missing);
+  const size = 14;
+  ops.push({ op: "text", text: host, x: (595.28 - rest.fonts.measure("light", host) * size) / 2, y: 84, size, font: "light" });
+  return ops;
 }
 
 export async function createPdf({ input, strings, locale, today, fonts, loadFingerprint }) {
@@ -136,16 +150,11 @@ export async function createPdf({ input, strings, locale, today, fonts, loadFing
     } else if (o.op === "line") {
       page.drawLine({ start: { x: o.x1, y: o.y }, end: { x: o.x2, y: o.y }, thickness: o.color ? 0.5 : 0.9, color });
     } else if (o.op === "circle") {
-      // 100×50 の枠のパスを、縦横別々の倍率で文字の大きさに合わせる（数値は x, y の順に並ぶ）
-      let i = 0;
-      const path = o.d.replace(/-?\d+/g, (n) => ` ${(n * (i++ % 2 ? o.h / 50 : o.w / 100)).toFixed(2)}`);
-      page.drawSvgPath(path, { x: o.x, y: o.y, borderColor: color, borderWidth: 1.2 });
+      page.drawSvgPath(circlePath(o.d, o.w, o.h), { x: o.x, y: o.y, borderColor: color, borderWidth: 1.2 });
     } else if (o.op === "ellipse") {
       page.drawEllipse({ x: o.x, y: o.y, xScale: o.rx, yScale: o.ry, borderColor: color, borderWidth: 1 });
     } else if (o.op === "rrect") {
-      const { w, h, r } = o;
-      const path = `M${r},0 H${w - r} A${r},${r} 0 0 1 ${w},${r} V${h - r} A${r},${r} 0 0 1 ${w - r},${h} H${r} A${r},${r} 0 0 1 0,${h - r} V${r} A${r},${r} 0 0 1 ${r},0 Z`;
-      page.drawSvgPath(path, { x: o.x, y: o.y, borderColor: color, borderWidth: 1 });
+      page.drawSvgPath(roundRectPath(o), { x: o.x, y: o.y, borderColor: color, borderWidth: 1 });
     } else if (o.op === "image") {
       page.drawImage(await doc.embedPng(await loadFingerprint()), { x: o.x, y: o.y, width: o.w, height: o.h });
     }

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "fonts": "node scripts/fonts.mjs",
+    "ogp": "node scripts/ogp.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test",
     "dev": "npm run build && wrangler pages dev",

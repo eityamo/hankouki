@@ -42,7 +42,7 @@ function footer(t, locale, site) {
 export function page({ t, locale, path, title, body, site, assets, noindex, canonical = `/${locale}${path}` }) {
   const d = t.defaults;
   const url = site.url + canonical;
-  const image = `${site.url}/images/ogp.png`;
+  const image = `${site.url}/images/ogp-${locale}.png`;
   const jsonLd = {
     "@context": "https://schema.org", "@type": "WebApplication", name: d.site, description: d.description, url: site.url,
     applicationCategory: "EntertainmentApplication", operatingSystem: "All",
@@ -64,13 +64,21 @@ export function page({ t, locale, path, title, body, site, assets, noindex, cano
     <link rel="apple-touch-icon" sizes="180x180" href="/images/children_crossing.png">
     <link rel="manifest" href="/manifest.json">
     <meta property="og:site_name" content="${esc(d.site)}">
-    <meta property="og:title" content="${esc(d.title)}">
+    <meta property="og:title" content="${esc(t.ogp.title)}">
     <meta property="og:description" content="${esc(d.description)}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="${url}">
     <meta property="og:image" content="${image}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${esc(t.ogp.image_alt)}">
     <meta property="og:locale" content="${OG_LOCALE[locale]}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${esc(t.ogp.title)}">
+    <meta name="twitter:description" content="${esc(d.description)}">
+    <meta name="twitter:image" content="${image}">
+    <meta name="twitter:image:alt" content="${esc(t.ogp.image_alt)}">
     <meta name="twitter:site" content="${esc(site.twitterHandle)}">
     <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>
     <link rel="stylesheet" href="${assets.css}">
@@ -86,7 +94,11 @@ export function page({ t, locale, path, title, body, site, assets, noindex, cano
 `;
 }
 
-export function formBody(t, assets) {
+// X の投稿画面を、文面と URL を入れた状態で開く
+export const postUrl = (t, locale, site) => `https://x.com/intent/post?${new URLSearchParams({ text: t.share.text, url: `${site.url}/${locale}` })}`;
+
+export function formBody(t, { assets, locale, site }) {
+  const s = t.share;
   const n = t.records.new;
   const c = t.counter;
   const a = t.activemodel.attributes.records_form;
@@ -118,6 +130,7 @@ export function formBody(t, assets) {
 
 <section class="desk" id="form">
   <form data-pdf-form class="paper">
+    <p class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg><span><strong>${esc(c.private)}</strong> ${esc(c.private_detail)}</span></p>
     <h2>${esc(n.form_title)}</h2>
     <p class="paper-date" data-today></p>
     <p class="declaration">${esc(n.create_header)}</p>
@@ -162,13 +175,31 @@ export function formBody(t, assets) {
     <div data-errors hidden class="errors" role="alert"><p></p><ul></ul></div>
     <button type="submit" class="button">${esc(n.pdf)}</button>
 
-    <div data-result hidden class="receipt" role="status">
+    <div data-result hidden>
+    <div class="receipt" role="status">
       ${dateStamp(c.window, c.stamp_accepted)}
       <div>
         <p class="receipt-title">${esc(c.accepted_title)}</p>
         <p>${esc(c.accepted_body)}</p>
-        <p class="receipt-actions"><a class="button" target="_blank">${esc(t.static.pdf_open)}</a><a class="button button-plain" download="hankouki.pdf">${esc(t.static.pdf_download)}</a></p>
+        <p class="receipt-actions"><a class="button" data-pdf-link target="_blank">${esc(t.static.pdf_open)}</a><a class="button button-plain" data-pdf-link download="hankouki.pdf">${esc(t.static.pdf_download)}</a></p>
       </div>
+    </div>
+    <section class="share" data-share data-url="${site.url}/${locale}">
+      <div class="share-preview" data-share-preview></div>
+      <div>
+        <h3>${esc(s.title)}</h3>
+        <p>${esc(s.lead)}</p>
+        <label class="check"><input type="checkbox" data-share-personal checked>${esc(s.hide_personal)}</label>
+        <label class="check"><input type="checkbox" data-share-remark checked>${esc(s.hide_remark)}</label>
+        <p class="share-warning" data-share-warning role="status" hidden>${esc(s.warning)}</p>
+        <p class="share-warning" data-share-error role="alert" hidden>${esc(s.error)}</p>
+        <div class="receipt-actions">
+          <button type="button" class="button" data-share-send hidden>${esc(s.send)}</button>
+          <a class="button button-plain" data-share-save download="hankouki.png">${esc(s.save)}</a>
+          <div data-share-post><a class="button button-plain" href="${esc(postUrl(t, locale, site))}" target="_blank" rel="noopener noreferrer">${esc(s.post)}</a><p class="hint">${esc(s.post_hint)}</p></div>
+        </div>
+      </div>
+    </section>
     </div>
   </form>
 </section>

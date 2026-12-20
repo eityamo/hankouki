@@ -2,7 +2,7 @@ zh:
   defaults: ##共通で使える
     site: "獨立宣言"
     title: "獨立宣言"
-    description: "创建用于宣布叛乱期的 PDF 通知的应用程序"
+    description: "叛逆之前，请先提交申报。只需填写名字和日期，即可生成《獨立宣言》的 PDF 和图片。免费，无需注册，填写的内容不会被发送到任何地方。"
     english: "English"
     chinese: "Chinese"
     japanese: "Japanese"
@@ -47,7 +47,27 @@ zh:
     q3: "父母不肯收下怎么办？"
     a3: "请在晚饭后等他们心情好的时候再次提交。"
     q4: "填写的内容会被发送到别处吗？"
-    a4: "不会。PDF 完全在您的设备上生成。"
+    a4: "不会。PDF 和图片完全在您的设备上生成。"
+    private: "您填写的内容不会被发送到任何地方。"
+    private_detail: "PDF 和图片都在您的设备上生成。"
+  share: ##届を画像でシェアする欄（text は SNS の投稿文）
+    title: "以图片分享"
+    lead: "图片将与此预览一致。"
+    hide_personal: "隐藏名字、年龄、印章和父母的称呼"
+    hide_remark: "同时隐藏备注"
+    warning: "未隐藏的内容会显示在图片中。公开之前，请确认其中没有名字等信息。"
+    preview: "分享图片的预览"
+    send: "分享图片"
+    save: "保存图片"
+    post: "发布到 X"
+    post_hint: "请在 X 的发帖页面添加已保存的图片。"
+    error: "图片生成失败。PDF 仍可正常使用。"
+    text: "《獨立宣言》已提交。 #獨立宣言"
+  ogp: ##リンクを貼ったときのカード（sub と remark は画像の中の文言）
+    title: "想叛逆？请先提交申报。｜獨立宣言"
+    image_alt: "名字已涂黑的《獨立宣言》样本"
+    sub: "填写、打印，然后交给父母。"
+    remark: "进我的房间前请先敲门。没回答不代表我在生气。"
   records:
     new:
       title: "獨立宣言"

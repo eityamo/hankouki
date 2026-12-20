@@ -2,7 +2,7 @@ en:
   defaults: ##共通で使える
     site: "REBELLION NOTICE"
     title: "LITTLE REBELLION"
-    description: "An application that creates a PDF notification for declaring a rebellion period"
+    description: "Before you rebel, file the form. Enter a name and dates to make a Rebellion Notice as a PDF or an image. Free, no sign-up, and nothing you enter is sent anywhere."
     english: "English"
     chinese: "Chinese"
     japanese: "Japanese"
@@ -47,7 +47,27 @@ en:
     q3: "My parents won't accept it."
     a3: "Please try again when they are in a good mood, such as after dinner."
     q4: "Is what I write sent anywhere?"
-    a4: "No. The PDF is made entirely on your own device."
+    a4: "No. The PDF and the image are made entirely on your own device."
+    private: "Nothing you enter is sent anywhere."
+    private_detail: "The PDF and the image are made on your own device."
+  share: ##届を画像でシェアする欄（text は SNS の投稿文）
+    title: "Share it as an image"
+    lead: "The image will look exactly like this."
+    hide_personal: "Hide the names, age and seal"
+    hide_remark: "Hide the remarks too"
+    warning: "Anything not hidden will be visible in the image. Check for names before you post it."
+    preview: "Preview of the image to share"
+    send: "Share the image"
+    save: "Save the image"
+    post: "Post on X"
+    post_hint: "Attach the saved image to your post on X."
+    error: "The image could not be created. You can still use the PDF."
+    text: "A Rebellion Notice has been filed. #RebellionNotice"
+  ogp: ##リンクを貼ったときのカード（sub と remark は画像の中の文言）
+    title: "Want to rebel? File the form first. | Rebellion Notice"
+    image_alt: "A sample Rebellion Notice with the names blacked out"
+    sub: "Fill it in, print it, hand it to your parents."
+    remark: "Please knock before you come in. If I do not answer, I am not angry."
   records:
     new:
       title: "LITTLE REBELLION"

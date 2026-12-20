@@ -17,6 +17,7 @@ Cloudflare Pages で公開（https://hankouki.pages.dev）。サーバー・DB�
 ```bash
 npm ci
 npm run fonts    # PDF 用フォントを .cache/ に生成（初回と、PDF の固定文言を変えたとき）
+npm run ogp      # OGP 画像（public/images/ogp-{ja,en,zh}.png）を手元の Chrome で生成
 npm run dev      # ローカル確認
 npm run build    # dist/ に出力
 npm test         # node:test
@@ -29,11 +30,13 @@ npm run deploy   # ビルド・テスト後に本番へ公開
 scripts/
   build.mjs         # dist/ を生成（HTML・JS・CSS・_headers・_redirects）
   templates.mjs     # ページの HTML
+  ogp.mjs           # OGP 画像を生成
   build-fonts.py    # フォントを文字コードごとに分割
 src/
   main.js           # フォームの動作
   generate.js       # 送信時に読み込む PDF 生成の入口
   layout.js         # PDF の配置計算（ハンコを含む）
+  image.js          # PDF と同じ描画命令を画像用の図形に変換（シェア画像と OGP で共用）
   pdf.js            # フォントの読み分けと PDF 出力
 locales/            # 翻訳（{lang}.yml / views/ / attributes/）
 public/             # そのまま配信するファイル
@@ -48,6 +51,7 @@ docs/               # 仕様書・ADR・TODO
 - 座標は PDF の左下が原点
 - 位置のテストだけでは字形の欠けに気付けない。PDF を変えたら画像にして目視も行う
 - `build-fonts.py` の `glyf.padding = 4` は消さない（pdf-lib のサブセット化で文字が消える）
+- シェア画像で伏せる項目は、描画前に値ごと取り除く（`planImage`）。個人情報の入力欄を増やしたら、伏せる対象にも加える
 - CSP でインラインスクリプトは禁止。JS は `src/` に書く
 
 ## コーディング規約

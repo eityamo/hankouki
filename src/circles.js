@@ -6,3 +6,13 @@ export const CIRCLES = [
 ];
 // 選択肢 i 番目（0〜2）に使う形。部屋掃除は朝起こすかと形をずらす
 export const circleFor = (field, i) => CIRCLES[(i + (field === "cleanup" ? 1 : 0)) % 3];
+
+// 100×50 の枠のパスを、縦横別々の倍率で w×h に合わせる（数値は x, y の順に並ぶ）
+export function circlePath(d, w, h) {
+  let i = 0;
+  return d.replace(/-?\d+/g, (n) => ` ${(n * (i++ % 2 ? h / 50 : w / 100)).toFixed(2)}`);
+}
+
+// 4 文字のハンコの枠（角の丸い四角）
+export const roundRectPath = ({ w, h, r }) =>
+  `M${r},0 H${w - r} A${r},${r} 0 0 1 ${w},${r} V${h - r} A${r},${r} 0 0 1 ${w - r},${h} H${r} A${r},${r} 0 0 1 0,${h - r} V${r} A${r},${r} 0 0 1 ${r},0 Z`;
