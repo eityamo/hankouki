@@ -42,8 +42,8 @@ main { flex: 1 0 auto; }
 .button-plain:hover { background: var(--wall); }
 
 /* 窓口 */
-.counter { display: grid; grid-template: "sign sign" auto "head scene" auto "action scene" 1fr / minmax(0, 27fr) minmax(0, 32fr); column-gap: 2.5rem; max-width: 68rem; margin: auto; padding: 0 1.25rem; }
-.counter-head { grid-area: head; }
+.counter { display: grid; grid-template: "sign sign" auto "head scene" 1fr "action scene" 1fr / minmax(0, 27fr) minmax(0, 32fr); column-gap: 2.5rem; max-width: 68rem; margin: auto; padding: 0 1.25rem; }
+.counter-head { grid-area: head; align-self: end; }
 .counter-action { grid-area: action; padding-bottom: 2.5rem; }
 .counter-scene { container-type: inline-size; grid-area: scene; align-self: end; position: relative; }
 .sign { position: relative; display: flex; grid-area: sign; justify-self: center; width: fit-content; margin-top: 1.25rem; background: var(--sign); color: #fff; border-radius: 4px; }
@@ -57,7 +57,6 @@ main { flex: 1 0 auto; }
 .counter h1 .phrase { display: block; }
 :lang(en) .counter h1 { font-size: clamp(1.75rem, 3.3vw, 2.6rem); }
 .assurance { margin-top: .75rem; color: var(--muted); font-size: .875rem; }
-.lead { margin-top: 1rem; font-size: .9375rem; }
 
 /* ドアの隙間から届を差し出す場面 */
 .scene { display: block; overflow: visible; clip-path: inset(0 -2rem); width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
@@ -68,8 +67,6 @@ main { flex: 1 0 auto; }
 .scene .door { fill: #b87a45; }
 .scene .panel { fill: #a96c39; stroke-width: 4; }
 .scene .knob { fill: var(--yellow); stroke-width: 5; }
-.scene .tray { fill: #7d4a22; }
-.scene .soup { fill: var(--red); }
 .scene .thin { stroke-width: 5; }
 .door-sign rect { fill: var(--paper); stroke-width: 5; }
 .door-sign text { fill: var(--red); stroke: none; font-size: 35px; font-weight: 700; text-anchor: middle; }
@@ -88,7 +85,9 @@ main { flex: 1 0 auto; }
 .ticket-number { font-size: 3.3em; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 
 /* 食卓と届出用紙 */
-.desk { overflow-x: clip; padding: 4rem 1rem; border-top: 10px solid #7d4a22; background: #b87a45 repeating-linear-gradient(91deg, rgb(125 74 34 / .16) 0 2px, transparent 2px 23px, rgb(125 74 34 / .1) 23px 26px, transparent 26px 61px); scroll-margin-top: -1rem; }
+.desk { overflow-x: clip; padding: 4rem 1rem; border-top: 10px solid #7d4a22; background: #b87a45 repeating-linear-gradient(91deg, rgb(125 74 34 / .16) 0 2px, transparent 2px 23px, rgb(125 74 34 / .1) 23px 26px, transparent 26px 61px); }
+.guide { max-width: 46rem; margin: 0 auto 1.5rem; padding: 1rem 1.5rem; background: var(--paper); box-shadow: 0 2px 3px rgb(60 30 10 / .3); font-size: .9375rem; }
+#form { scroll-margin-top: 1.5rem; }
 .paper { position: relative; max-width: 46rem; margin: auto; padding: 4rem 4.5rem; background: var(--paper); box-shadow: 0 2px 3px rgb(60 30 10 / .3), 0 14px 34px rgb(60 30 10 / .3); }
 .paper > h2 { text-align: center; font-size: 1.75rem; font-weight: 700; letter-spacing: .12em; }
 .private { display: flex; align-items: center; gap: .7rem; margin-bottom: 2rem; padding: .7rem 1rem; border: 2px solid var(--sign); border-radius: 4px; color: var(--sign); line-height: 1.5; }
@@ -214,7 +213,8 @@ a.button:not([href]) { opacity: .5; pointer-events: none; }
   .counter-action { padding: .75rem 0 2.25rem; }
   .counter-action .button, .receipt-actions, .receipt-actions .button, [data-share-post] { width: 100%; }
   .assurance { font-size: .8125rem; line-height: 1.6; text-align: center; text-wrap: balance; }
-  .desk { padding: 2rem .6rem; }
+  .desk { padding: 1.5rem .6rem 2rem; }
+  .guide { margin-bottom: 1rem; padding: .9rem 1.25rem; font-size: .875rem; }
   .paper { padding: 2.5rem 1.25rem; }
   main > .paper { margin-inline: .6rem; }
   .row { grid-template-columns: 1fr; row-gap: .25rem; margin-top: 1.75rem; }

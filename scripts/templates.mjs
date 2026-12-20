@@ -155,12 +155,12 @@ export function formBody(t, { assets, locale, site }) {
   <div class="counter-action">
     <a class="button" href="#form">${esc(c.cta)}</a>
     <p class="assurance">${esc(c.assurance)}</p>
-    <p class="lead">${esc(c.lead)}</p>
   </div>
 </section>
 
-<section class="desk" id="form">
-  <form data-pdf-form class="paper">
+<section class="desk">
+  <p class="guide">${esc(c.lead)} ${esc(c.unofficial)}</p>
+  <form data-pdf-form class="paper" id="form">
     <p class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg><span><strong>${esc(c.private)}</strong> ${esc(c.private_detail)}</span></p>
     <h2>${esc(n.form_title)}</h2>
     <p class="paper-date" data-today></p>
