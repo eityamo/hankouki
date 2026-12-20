@@ -204,24 +204,39 @@ a.button:not([href]) { opacity: .5; pointer-events: none; }
   .sign-number { width: 3.5rem; font-size: 2rem; }
   .sign p { padding: .35rem .9rem; font-size: .75rem; }
   .sign strong { font-size: 1.125rem; }
-  .counter h1, :lang(en) .counter h1 { margin: .9rem 0 .75rem; font-size: min(1.625rem, 6.7vw); line-height: 1.35; }
-  .counter h1 .phrase { display: inline-block; }
-  .counter-scene { justify-self: center; width: min(100% + 2.5rem, 26rem); margin-inline: -1.25rem; border-bottom: 8px solid #7d4a22; }
+  .counter h1, :lang(en) .counter h1 { margin: 1rem 0 1.25rem; font-size: min(2.5rem, 10.2vw); line-height: 1.3; text-align: center; }
+  :lang(en) .counter h1 { font-size: min(2.1rem, 8.2vw); }
+  .counter-scene { justify-self: center; width: min(100% + 2.5rem, 26rem); margin-inline: -1.25rem; }
+  /* 届の文字を読めるように、手でつまんだ所を中心に拡大し、番号札はそのぶん上へ逃がす */
+  .notice-zoom { transform: scale(1.12); transform-origin: 268px 345px; }
+  .ticket { top: -6%; }
   .scene { overflow: hidden; clip-path: none; }
-  .counter-action { padding: 1rem 0 2.5rem; }
-  .counter-action .button { width: 100%; }
-  .assurance { font-size: .8125rem; line-height: 1.6; }
+  .counter-action { padding: .75rem 0 2.25rem; }
+  .counter-action .button, .receipt-actions, .receipt-actions .button, [data-share-post] { width: 100%; }
+  .assurance { font-size: .8125rem; line-height: 1.6; text-align: center; text-wrap: balance; }
   .desk { padding: 2rem .6rem; }
   .paper { padding: 2.5rem 1.25rem; }
   main > .paper { margin-inline: .6rem; }
   .row { grid-template-columns: 1fr; row-gap: .25rem; margin-top: 1.75rem; }
-  .choices { gap: .25rem 1.25rem; }
-  .choice { padding: 0 .6rem; min-width: 56px; }
+  .choices { justify-content: space-between; gap: 0; }
+  .choice { min-width: 5rem; padding: 0 .5rem; }
+  :lang(en) .choice { font-size: .875rem; }
+  .choice:not(:last-child)::after { content: none; }
+  .private { margin-bottom: 1.75rem; padding: .7rem .75rem; }
+  .private strong { font-size: .875rem; }
+  .private span { font-size: .8125rem; }
+  .period span { display: flex; align-items: baseline; gap: .6rem; white-space: nowrap; }
+  .paper .period input { flex: 1; width: auto; min-width: 0; max-width: none; }
   .receipt { grid-template-columns: 1fr; justify-items: center; margin: 2rem -1.25rem -2.5rem; padding: 2rem 1.25rem; text-align: center; }
   .receipt-actions { justify-content: center; }
   .share { grid-template-columns: 1fr; margin: 2.5rem -1.25rem -2.5rem; padding: 2rem 1.25rem; }
   .share-preview { width: min(15rem, 100%); margin: auto; }
   .board { grid-template-columns: 1fr; padding-block: 3rem; }
+}
+@media (max-width: 22.5rem) {
+  .site-header { gap: .5rem; }
+  .logo { gap: .4rem; font-size: .9375rem; }
+  .logo img { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

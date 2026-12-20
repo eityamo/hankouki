@@ -34,12 +34,12 @@ export function scene(t) {
     <text x="102" y="163">${esc(c.scene_sign)}</text>
   </g>
   ${ARM}
-  <g class="notice" transform="translate(104 -76) rotate(3 320 371)">
+  <g class="notice-zoom"><g class="notice" transform="translate(104 -76) rotate(3 320 371)">
     <rect x="162" y="236" width="294" height="270"/>
     <text x="320" y="283" class="notice-title">${esc(t.defaults.site)}</text>
     <text x="176" y="256" class="notice-sample">${esc(c.sample)}</text>
     ${rows.map(([label, value], i) => `<text x="202" y="${308 + i * 62}" class="notice-label">${esc(label)}</text><text x="202" y="${332 + i * 62}" class="notice-value">${esc(value)}</text><path d="M200 ${341 + i * 62}H440"/>`).join("\n    ")}
-  </g>
+  </g></g>
   ${THUMB}
   ${DINNER}
 </svg>`;
