@@ -1,22 +1,23 @@
-// 旧 Rails 版（Prawn）と同じ位置に描くための配置計算。
-// Prawn の text_box の折り返し・縮小規則を再現し、描画命令の配列を返す（PDF ライブラリには依存しない）。
-const MARGIN = 36;
-const WIDTH = 595.28 - MARGIN * 2;
-const STAMP_AT = [330, 530];
-const OPTION_X = { necessary: 217, unnecessary: 294, consultation: 380 };
-const OPTION_LABEL = { necessary: [190, 54], unnecessary: [260, 68], consultation: [345, 69] };
+// 届出用紙の配置計算。描画命令の配列を返す（PDF ライブラリには依存しない）。
+// 座標は A4 用紙の左下が原点（単位 pt）。画面の届出用紙（src/styles.css の .paper）と見た目を揃える。
+import { circleFor } from "./circles.js";
+
+const LEFT = 72;
+const FIELD = 180;
+const RIGHT = 523;
+const SEAL = { x: 500, y: 620 };
+const REMARK = { top: 346, height: 132, maxRows: 24 };
+const OPTIONS = ["necessary", "unnecessary", "consultation"];
 
 const BREAK = " \\t\\u200B\\u00AD\\-";
 const TOKENS = new RegExp(`[^${BREAK}]+\\u00AD|[^${BREAK}]+-+|[^${BREAK}]+|[ \\t\\u200B]+|-+[^${BREAK}]*|\\u00AD`, "gu");
 const WORD_DIVISION = /[\t\v\r \u200B\u00AD-]/;
-const lstrip = (s) => s.replace(/^[\0\t\n\v\f\r ]+/, "");
-const rstrip = (s) => s.replace(/[\0\t\n\v\f\r ]+$/, "");
 
 // 1 行分を取り出し [行, 残り] を返す
 function takeLine(text, width, widthOf) {
   let line = "";
   let used = 0;
-  text = lstrip(text);
+  text = text.trimStart();
   for (const token of text.match(TOKENS) ?? []) {
     const w = widthOf(token);
     if (used + w <= width) {
@@ -38,127 +39,137 @@ function takeLine(text, width, widthOf) {
   return [line, text.slice(line.length)];
 }
 
-function wrap(text, { w, h, size }, metrics, measure) {
-  const widthOf = (s) => measure(s) * size;
-  const ascent = (metrics.ascender / 1000) * size;
-  const descent = (-metrics.descender / 1000) * size;
-  const lineHeight = ((metrics.ascender - metrics.descender + metrics.lineGap) / 1000) * size;
+function wrap(text, width, widthOf) {
   const lines = [];
-  let baseline = 0;
-  const paragraphs = text.split("\n");
-  if (paragraphs.at(-1) === "") paragraphs.pop();
-  for (const paragraph of paragraphs) {
+  for (const paragraph of text.trimEnd().split("\n")) {
     let rest = paragraph;
     do {
-      const [line, next] = takeLine(rest, w, widthOf);
-      const needed = Math.abs(baseline) + (baseline === 0 ? ascent + descent : descent + lineHeight);
-      // 1 文字も入らない幅なら打ち切る（無限ループ防止）
-      if (needed > h + 0.0001 || (line === "" && next !== "")) return { lines, complete: false };
-      baseline = baseline === 0 ? -ascent : baseline - lineHeight;
-      const visible = rstrip(line);
-      lines.push({ text: visible, dy: baseline, width: widthOf(visible) });
+      const [line, next] = takeLine(rest, width, widthOf);
+      lines.push(line.trimEnd());
       rest = next;
-    } while (lstrip(rest) !== "");
+    } while (rest.trimStart() !== "");
   }
-  return { lines, complete: true };
-}
-
-// 4 文字のハンコは右上から縦に読めるよう並べ替える（山田太郎 → 太山 / 郎田）
-export function arrangeStamp(stamp) {
-  const c = [...stamp];
-  return c.length === 4 ? c[2] + c[0] + c[3] + c[1] : stamp;
+  return lines;
 }
 
 /**
  * @param input   フォームの値（日付は "YYYY-MM-DD"）
  * @param t       その言語の文言
  * @param today   届出日 "YYYY-MM-DD"
- * @param metrics { light, bold, heavy, stamp } の ascender / descender / lineGap（1000 分率）
+ * @param hand    記入欄ごとの書体 { myname, old, yourname, remark }
  * @param measure (書体, 文字列) => 1pt あたりの幅
  */
-export function layout({ input, t, today, formatDate, metrics, measure }) {
+export function layout({ input, t, today, formatDate, hand, measure }) {
   const ops = [];
 
-  // origin は本文領域の左下からの位置、red はハンコの中身
-  function text(font, value, x, y, opts = {}) {
-    const { w = WIDTH - x, h = y, align = "left", shrink = false, origin = [0, 0], red = false, stampFont = false } = opts;
-    let { size = 12 } = opts;
-    const string = String(value ?? "");
+  // 1 行の文字。max に収まらなければ縮める。y はベースライン
+  function text(font, value, x, y, { size = 12, max = RIGHT - x, align = "left", color } = {}) {
+    const string = String(value ?? "").trim();
     if (string === "") return;
-    const m = (s) => measure(font, s);
-    let result = wrap(string, { w, h, size }, metrics[font], m);
-    while (shrink && !result.complete && size > 5) {
-      size = Math.max(size - 0.5, 5);
-      result = wrap(string, { w, h, size }, metrics[font], m);
-    }
-    for (const line of result.lines) {
-      if (line.text === "") continue;
-      const dx = align === "center" ? w / 2 - line.width / 2 : 0;
-      ops.push({ op: "text", text: line.text, x: MARGIN + origin[0] + x + dx, y: MARGIN + origin[1] + y + line.dy, size, font, ...(red && { red }) });
-    }
+    while (size > 5 && measure(font, string) * size > max) size -= 0.5;
+    const width = measure(font, string) * size;
+    const dx = { left: 0, center: -width / 2, right: -width }[align];
+    ops.push({ op: "text", text: string, x: x + dx, y, size, font, ...(color && { color }) });
   }
-  const ellipse = (x, y, rx, ry, red) => ops.push({ op: "ellipse", x: MARGIN + x, y: MARGIN + y, rx, ry, ...(red && { red }) });
+  const rule = (x1, x2, y, color) => ops.push({ op: "line", x1, x2, y, ...(color && { color }) });
+  const label = (value, y) => text("bold", value, LEFT, y, { max: FIELD - LEFT - 10 });
+  const written = (font, value, x, y, opts) => text(font, value, x, y, { size: 16, color: "pencil", ...opts });
 
-  // タイトル・日付・宣言文
-  text("heavy", t.site, 0, 700, { w: WIDTH, align: "center", size: 40, shrink: true });
-  text("bold", formatDate(today), 350, 640);
-  text("bold", t.create_header, 75, 620, { w: WIDTH - 150, shrink: true });
+  const center = (LEFT + RIGHT) / 2;
+  text("heavy", t.site, center, 742, { size: 26, max: RIGHT - LEFT, align: "center" });
+  text("light", formatDate(today), RIGHT, 706, { max: 200, align: "right" });
+  text("light", t.create_header, center, 672, { max: RIGHT - LEFT, align: "center" });
 
-  // 項目名
-  const label = (value, y) => text("bold", value, 70, y, { w: 120, shrink: true });
-  label(t.myname, 550);
-  text("bold", t.seal, 350, 550, { w: 40 });
-  text("bold", "(      )" + t.age, 385, 550, { w: 100 });
-  label(t.fromdate, 490);
-  text("bold", t.from, 350, 490, { w: 60 });
-  text("bold", t.to, 350, 460, { w: 60 });
-  label(t.yourname, 400);
-  label(t.getup, 320);
-  label(t.cleanup, 270);
-  label(t.remark, 160);
-  for (const y of [320, 270]) {
-    for (const [key, [x, w]] of Object.entries(OPTION_LABEL)) text("light", t[key], x, y, { w, align: "center", shrink: true });
+  // 名前・年齢・印
+  label(t.myname, 614);
+  rule(FIELD, 372, 608);
+  written(hand.myname, input.myname, FIELD + 6, 614, { max: 180 });
+  text("bold", t.old, 386, 614, { max: 26 });
+  rule(415, 447, 608);
+  written(hand.old, input.old, 431, 614, { max: 28, align: "center" });
+  text("bold", t.age_unit, 451, 614, { max: 14 });
+  text("light", t.seal, SEAL.x, SEAL.y - 4.5, { max: 36, align: "center", color: "gray" });
+  seal([...(input.stamp ?? "")].slice(0, 4));
+
+  // 期間
+  label(t.fromdate, 558);
+  for (const [value, suffix, y] of [[input.fromdate, t.from, 558], [input.todate, t.to, 526]]) {
+    rule(FIELD, 345, y - 6);
+    written("hand", formatDate(value), FIELD + 6, y, { size: 15, max: 155 });
+    text("bold", suffix, 354, y);
   }
 
-  // 入力値
-  text("light", input.myname, 0, 550, { align: "center" });
-  text("light", input.old, 391, 550);
-  text("light", formatDate(input.fromdate), 200, 490);
-  text("light", formatDate(input.todate), 200, 460);
-  text("light", input.yourname, 0, 400, { align: "center" });
-  if (OPTION_X[input.getup]) ellipse(OPTION_X[input.getup], 313, 10, 10);
-  if (OPTION_X[input.cleanup]) ellipse(OPTION_X[input.cleanup], 263, 10, 10);
-  text("light", input.remark, 0, 100, { w: 312, origin: [115, 48] });
+  label(t.yourname, 474);
+  rule(FIELD, RIGHT, 468);
+  written(hand.yourname, input.yourname, FIELD + 6, 474);
 
-  stamp(arrangeStamp(input.stamp ?? ""));
+  choices("getup", 424);
+  choices("cleanup", 382);
 
-  text("bold", t.create_footer1, 70, 70, { size: 10, w: WIDTH - 140, shrink: true });
-  text("bold", t.create_footer2, 70, 60, { size: 10, w: WIDTH - 140, shrink: true });
+  label(t.remark, 332);
+  remark();
+
+  text("light", t.create_footer1, LEFT, 170, { size: 11 });
+  text("light", t.create_footer2, LEFT, 152, { size: 11 });
   return ops;
 
-  // 文字数で形が変わる。未入力のときは拇印
-  function stamp(value) {
-    const [sx, sy] = STAMP_AT;
-    const inside = (x, y, left, bottom, w, size) => text("stamp", value, x, y, { origin: [sx + left, sy + bottom], w, size, shrink: true, red: true });
-    switch ([...value].length) {
+  // 「要 ・ 不要 ・ 都度相談」を並べ、選んだものを手書きの丸で囲む
+  function choices(field, y) {
+    label(t[field], y);
+    let x = FIELD + 14;
+    OPTIONS.forEach((key, i) => {
+      const width = measure("light", t[key]) * 12;
+      text("light", t[key], x, y);
+      if (input[field] === key) ops.push({ op: "circle", d: circleFor(field, i), x: x - 11, y: y + 17, w: width + 22, h: 26, color: "pencil" });
+      if (i < OPTIONS.length - 1) text("light", "・", x + width + 20, y, { align: "center" });
+      x += width + 40;
+    });
+  }
+
+  // 備考。行数が増えたら、罫線の間隔ごと小さくして欄に収める
+  function remark() {
+    const width = RIGHT - FIELD - 10;
+    let rows = 6;
+    let size = 14;
+    let value = (input.remark ?? "").trimEnd();
+    // 改行が多すぎて欄に入りきらないときは、改行を空白にして全文を載せる
+    if (value.split("\n").length > REMARK.maxRows) value = value.replace(/\n+/g, " ");
+    const lines = () => wrap(value, width, (s) => measure(hand.remark, s) * size);
+    while (lines().length > rows && rows < REMARK.maxRows) {
+      rows += 1;
+      size = Math.max(5, (14 * 6) / rows);
+    }
+    const leading = REMARK.height / rows;
+    for (let i = 1; i <= rows; i++) rule(FIELD, RIGHT, REMARK.top - leading * i, i < rows ? "gray" : undefined);
+    lines().slice(0, rows).forEach((line, i) => written(hand.remark, line, FIELD + 6, REMARK.top - leading * (i + 1) + leading * 0.27, { size, max: width + 1 }));
+  }
+
+  // ハンコは文字数で形が変わる。未入力のときは拇印。1 文字ずつ枠の中央に置く
+  function seal(chars) {
+    const { x, y } = SEAL;
+    const put = (char, dx, dy, size) => text("stamp", char, x + dx, y + dy - size * 0.38, { size, align: "center", max: size * 1.2, color: "red" });
+    const column = (size) => chars.forEach((c, i) => put(c, 0, ((chars.length - 1) / 2 - i) * size, size));
+    const ellipse = (rx, ry) => ops.push({ op: "ellipse", x, y, rx, ry, color: "red" });
+    switch (chars.length) {
       case 0:
-        ops.push({ op: "image", x: MARGIN + sx + 10, y: MARGIN + sy + 30, w: 20, h: 30, red: true });
+        ops.push({ op: "image", x: x - 14, y: y - 21, w: 28, h: 42 });
         break;
       case 1:
-        ellipse(sx + 16, sy + 16, 13, 13, true);
-        inside(4, 23, 3, 3, 22, 18);
+        ellipse(16, 16);
+        column(21);
         break;
       case 2:
-        ellipse(sx + 16, sy + 16, 16, 16, true);
-        inside(0, 32, 8, 0, 16, 16);
+        ellipse(19, 19);
+        column(16);
         break;
       case 3:
-        ellipse(sx + 12, sy + 14, 12, 20, true);
-        inside(0, 37, 6, -5, 12, 12);
+        ellipse(14.5, 24);
+        column(13.5);
         break;
       default:
-        ops.push({ op: "rrect", x: MARGIN + sx + 2, y: MARGIN + sy + 45, w: 30, h: 30, r: 3, red: true });
-        inside(1, 37, 4, 5, 29, 13);
+        // 右上から縦に読む
+        ops.push({ op: "rrect", x: x - 19, y: y + 19, w: 38, h: 38, r: 4, color: "red" });
+        chars.forEach((c, i) => put(c, i < 2 ? 8.5 : -8.5, i % 2 ? -8.5 : 8.5, 16));
     }
   }
 }

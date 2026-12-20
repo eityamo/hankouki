@@ -1,3 +1,4 @@
+import { circleFor } from "../src/circles.js";
 // 静的ページのテンプレート
 export const LOCALES = { ja: "JP", en: "EN", zh: "中" };
 const OG_LOCALE = { ja: "ja_JP", en: "en_US", zh: "zh_CN" };
@@ -86,13 +87,6 @@ export function page({ t, locale, path, title, body, site, assets, noindex, cano
 `;
 }
 
-// 手書きの丸。選択肢ごとに少し形を変える
-const CIRCLES = [
-  "M62 5C34 1 6 9 5 26c-1 15 24 21 48 20 26-1 44-9 43-23C95 9 70 3 44 7",
-  "M40 6C16 8 3 18 6 30c4 13 30 17 52 15 24-2 39-11 37-24C93 8 64 2 34 8",
-  "M70 7C44 0 8 6 4 24c-3 15 22 23 50 22 25-1 43-10 42-22-1-13-22-20-46-18",
-];
-
 export function formBody(t, assets) {
   const n = t.records.new;
   const c = t.counter;
@@ -101,7 +95,7 @@ export function formBody(t, assets) {
   const choices = (k) => `<fieldset class="row">
       <legend class="item">${esc(a[k])}</legend>
       <div class="choices">
-        ${["necessary", "unnecessary", "consultation"].map((v, i) => `<label class="choice"><input type="radio" name="${k}" value="${v}" required><span>${esc(n[v])}</span><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${CIRCLES[(i + (k === "cleanup" ? 1 : 0)) % 3]}"/></svg></label>`).join("\n        ")}
+        ${["necessary", "unnecessary", "consultation"].map((v, i) => `<label class="choice"><input type="radio" name="${k}" value="${v}" required><span>${esc(n[v])}</span><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${circleFor(k, i)}"/></svg></label>`).join("\n        ")}
       </div>
     </fieldset>`;
   const note = (s) => `<li>${esc(s.replace(/^※\s*/, ""))}</li>`;

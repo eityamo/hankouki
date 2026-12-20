@@ -7,7 +7,7 @@ const venv = `${ROOT}.cache/venv`;
 const run = (cmd, ...args) => execFileSync(cmd, args, { stdio: "inherit" });
 mkdirSync(`${ROOT}.cache`, { recursive: true });
 if (!existsSync(`${venv}/bin/python`)) run("python3", "-m", "venv", venv);
-run(`${venv}/bin/pip`, "install", "--quiet", "--disable-pip-version-check", "fonttools==4.69.1");
+run(`${venv}/bin/python`, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "fonttools==4.69.1");
 
 const months = Array.from({ length: 12 }, (_, i) => new Date(2000, i, 1).toLocaleString("en-US", { month: "long" })).join("");
 const fixed = ["ja", "en", "zh"].flatMap((l) => Object.values(pdfStrings(loadLocale(l)))).join("") + months + "0123456789, ()年月日火水木金土";

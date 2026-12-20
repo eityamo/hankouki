@@ -16,9 +16,9 @@ export function loadLocale(locale) {
 
 // PDF に印字する固定文言
 export function pdfStrings(t) {
-  const { necessary, unnecessary, consultation, create_header, from, to, create_footer1, create_footer2, age, seal } = t.records.new;
-  const { myname, fromdate, yourname, getup, cleanup, remark } = t.activemodel.attributes.records_form;
-  return { site: t.defaults.site, necessary, unnecessary, consultation, create_header, from, to, create_footer1, create_footer2, age, seal, myname, fromdate, yourname, getup, cleanup, remark };
+  const { necessary, unnecessary, consultation, create_header, from, to, create_footer1, create_footer2, seal } = t.records.new;
+  const { myname, old, fromdate, yourname, getup, cleanup, remark } = t.activemodel.attributes.records_form;
+  return { site: t.defaults.site, necessary, unnecessary, consultation, create_header, from, to, create_footer1, create_footer2, seal, age_unit: t.counter.age_unit, old, myname, fromdate, yourname, getup, cleanup, remark };
 }
 
 // 画面側の JS が使う文言
