@@ -76,7 +76,7 @@ en:
       form_title: "Rebellion Notice"
       form_header1: "※ We are not responsible for any trouble caused by this service."
       form_header2: "※ Never send it to someone who doesn't understand the joke."
-      form_header3: "※ The personal information you enter will not be used for anything other than this service."
+      form_header3: "※ What you enter is not sent anywhere. It is processed only on your own device."
       name_placeholder: "within 10 characters"
       stamp_placeholder: "within 4 characters"
       remarks_placeholder: "within 130 characters"

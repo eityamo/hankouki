@@ -76,7 +76,7 @@ zh:
       form_title: "獨立宣言"
       form_header1: "※ 我们不对由此服务引起的任何问题负责"
       form_header2: "※ 切勿将其发送给不懂笑话的人"
-      form_header3: "※ 您输入的个人信息不会用于本服务以外的任何用途"
+      form_header3: "※ 您填写的内容不会被发送到任何地方，仅在您的设备上处理。"
       name_placeholder: "10个字符以内"
       stamp_placeholder: "4个字符以内"
       remarks_placeholder: "130个字符以内"

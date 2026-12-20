@@ -76,7 +76,7 @@ ja:
       form_title: "反抗期届"
       form_header1: "※当サービスによるトラブルについて責任を負いません。"
       form_header2: "※シャレの通じない相手には送らないでください。"
-      form_header3: "※入力した個人情報は当サービス以外に使用することはありません。"
+      form_header3: "※入力した内容はどこにも送られず、お使いの端末の中だけで処理されます。"
       name_placeholder: "10字以内"
       stamp_placeholder: "4字以内"
       remarks_placeholder: "130字以内"
