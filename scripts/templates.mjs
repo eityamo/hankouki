@@ -238,6 +238,11 @@ export function articlesBody(a) {
 </article>`;
 }
 
+// アクセス解析の条は、そのビルドで Google アナリティクスを使うかどうかに合わせる
+export function privacyBody(a, site) {
+  return articlesBody({ ...a, article4_body: site.ga ? a.article4_ga_html : a.article4_none });
+}
+
 export function notFoundBody(t, locale) {
   const d = t.defaults;
   return `<article class="paper not-found">
