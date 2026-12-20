@@ -1,4 +1,5 @@
 import { circleFor } from "../src/circles.js";
+import { scene } from "./scene.mjs";
 // 静的ページのテンプレート
 export const LOCALES = { ja: "JP", en: "EN", zh: "中" };
 // 画面用の書体。CSS が大きいので、描画を止めずに読み込み、main.js が有効にする
@@ -137,21 +138,25 @@ export function formBody(t, { assets, locale, site }) {
     </fieldset>`;
   const note = (s) => `<li>${esc(s.replace(/^※\s*/, ""))}</li>`;
   return `<section class="counter">
-  <div class="sign">
-    <span class="sign-number">3</span>
-    <p><strong>${esc(c.window)}</strong><span>${esc(c.window_task)}</span></p>
-  </div>
-  <div class="counter-body">
-    <div>
-      <h1>${phrases(c.headline)}</h1>
-      <p class="lead">${esc(c.lead)}</p>
-      <a class="button" href="#form">${esc(c.cta)}</a>
-      <p class="assurance">${esc(c.assurance)}</p>
+  <div class="counter-head">
+    <div class="sign">
+      <span class="sign-number">3</span>
+      <p><strong>${esc(c.window)}</strong><span>${esc(c.window_task)}</span></p>
     </div>
+    <h1>${phrases(c.headline)}</h1>
+    <p class="subheadline">${phrases(c.subheadline)}</p>
+  </div>
+  <div class="counter-scene">
+    ${scene(t)}
     <dl class="ticket">
       <div><dt>${esc(c.ticket)}</dt><dd class="ticket-number">014</dd></div>
       <div><dt>${esc(c.waiting)}</dt><dd>${esc(c.waiting_count)}</dd></div>
     </dl>
+  </div>
+  <div class="counter-action">
+    <a class="button" href="#form">${esc(c.cta)}</a>
+    <p class="assurance">${esc(c.assurance)}</p>
+    <p class="lead">${esc(c.lead)}</p>
   </div>
 </section>
 

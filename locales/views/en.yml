@@ -24,10 +24,16 @@ en:
     blank: "%{field} can't be blank"
     unsupported_chars: "These characters cannot be used in the PDF: %{chars}"
     noscript: "Please enable JavaScript to create the PDF."
-  counter: ##窓口をモチーフにした画面の文言（headline の | は改行位置）
+  counter: ##窓口をモチーフにした画面の文言（headline と subheadline の | は改行位置、sample_ はファーストビューの届の記入例）
     window: "Rebellion Office"
     window_task: "Start, extend or shorten a rebellion"
-    headline: "Want to rebel?|File the form first."
+    headline: "Say it out loud,|it’s a fight.|So put it in writing."
+    subheadline: "Want to rebel?|File the form first."
+    sample: "SAMPLE"
+    sample_period: "Since 8th grade. End TBD"
+    sample_parent: "“Bruh” (parent objects)"
+    sample_getup: "No (but wake me anyway)"
+    scene_alt: "A child looks away while holding out a Rebellion Notice, and a parent accepts it with both hands. The sample reads: Period of Rebellion, since 8th grade, end TBD. Parent's Name, “Bruh” (parent objects). Wake Up, no (but wake me anyway)."
     lead: "A Rebellion Notice tells your family that your rebellious phase is about to begin. Fill it in to get a PDF and an image, then print it and hand it to your parents."
     cta: "Fill in the form"
     assurance: "Free, no sign-up. Made for family fun; this is not a real government form."

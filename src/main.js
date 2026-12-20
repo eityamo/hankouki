@@ -16,6 +16,13 @@ if (wanted in messages && wanted !== locale) {
 
 for (const el of document.querySelectorAll("[data-year]")) el.textContent = new Date().getFullYear();
 
+// 見出しの比較用。?headline=b で主見出しと副見出しを入れ替える（案が決まったら消す）
+const headline = document.querySelector(".counter h1");
+if (headline && new URLSearchParams(location.search).get("headline") === "b") {
+  const sub = document.querySelector(".subheadline");
+  [headline.innerHTML, sub.innerHTML] = [sub.innerHTML, headline.innerHTML];
+}
+
 const form = document.querySelector("form[data-pdf-form]");
 if (form) setupForm(form);
 

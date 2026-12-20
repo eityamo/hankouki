@@ -42,21 +42,45 @@ main { flex: 1 0 auto; }
 .button-plain:hover { background: var(--wall); }
 
 /* 窓口 */
-.counter { max-width: 68rem; margin: auto; padding: 0 1.25rem 4rem; }
-.sign { position: relative; display: flex; width: fit-content; margin: 1.75rem auto 0; background: var(--sign); color: #fff; border-radius: 4px; }
-.sign::before, .sign::after { content: ""; position: absolute; bottom: 100%; width: 3px; height: 1.75rem; background: var(--muted); }
+.counter { display: grid; grid-template: "head scene" auto "action scene" 1fr / minmax(0, 27fr) minmax(0, 32fr); column-gap: 2.5rem; max-width: 68rem; margin: auto; padding: 0 1.25rem; }
+.counter-head { grid-area: head; }
+.counter-action { grid-area: action; padding-bottom: 2.5rem; }
+.counter-scene { container-type: inline-size; grid-area: scene; align-self: end; position: relative; }
+.sign { position: relative; display: flex; width: fit-content; margin-top: 1.25rem; background: var(--sign); color: #fff; border-radius: 4px; }
+.sign::before, .sign::after { content: ""; position: absolute; bottom: 100%; width: 3px; height: 1.25rem; background: var(--muted); }
 .sign::before { left: 15%; }
 .sign::after { right: 15%; }
-.sign-number { display: grid; place-items: center; width: 5.5rem; background: var(--yellow); color: var(--ink); font-size: 3.5rem; font-weight: 700; line-height: 1; border-radius: 4px 0 0 4px; }
-.sign p { padding: .8rem 1.75rem; line-height: 1.4; }
-.sign strong { display: block; font-size: 1.75rem; }
-.counter-body { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem 4rem; margin-top: 3.5rem; }
-.counter h1 { font-size: clamp(2rem, 5.6vw, 3.75rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
-.lead { max-width: 34em; margin: 1.25rem 0 2rem; }
-.assurance { margin-top: .9rem; color: var(--muted); font-size: .875rem; }
-.ticket { width: 12.5rem; padding: 1.25rem 1.25rem 1rem; background: var(--paper); text-align: center; transform: rotate(3deg); box-shadow: 0 2px 6px rgb(30 43 39 / .25); clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
-.ticket div + div { display: flex; justify-content: space-between; margin-top: .5rem; padding: .5rem 0; border-top: 1px dashed var(--rule); font-size: .875rem; }
-.ticket-number { font-size: 4.25rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.sign-number { display: grid; place-items: center; width: 4.5rem; background: var(--yellow); color: var(--ink); font-size: 2.75rem; font-weight: 700; line-height: 1; border-radius: 4px 0 0 4px; }
+.sign p { padding: .6rem 1.25rem; font-size: .875rem; line-height: 1.4; }
+.sign strong { display: block; font-size: 1.375rem; }
+.counter h1 { margin-top: 2rem; font-size: clamp(2rem, 4.3vw, 3.4rem); font-weight: 700; line-height: 1.3; }
+.counter h1 .phrase { display: block; }
+:lang(en) .counter h1 { font-size: clamp(1.75rem, 3.3vw, 2.6rem); }
+.subheadline { margin: .75rem 0 1.5rem; font-size: 1.25rem; font-weight: 700; }
+.assurance { margin-top: .75rem; color: var(--muted); font-size: .875rem; }
+.lead { margin-top: 1rem; font-size: .9375rem; }
+
+/* 届を差し出す場面 */
+.scene { display: block; overflow: visible; clip-path: inset(0 -2rem); width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.scene .skin { fill: var(--paper); }
+.scene .child .top { fill: #4f8a75; }
+.scene .parent .top { fill: #f0e6d2; }
+.scene .hair { fill: var(--ink); }
+.scene .parent .hair { fill: #5d6b65; }
+.scene .thin { stroke-width: 5; }
+.scene .dot { fill: var(--ink); stroke: none; }
+.scene .blush { stroke: var(--red); stroke-width: 3; }
+.notice rect { fill: var(--paper); stroke-width: 5; }
+.notice path { stroke: var(--rule); stroke-width: 1.5; }
+.notice text { fill: var(--ink); stroke: none; }
+.notice .notice-title { font-size: 27px; font-weight: 700; text-anchor: middle; letter-spacing: .08em; }
+.notice .notice-sample { fill: var(--red); font-size: 13px; font-weight: 700; }
+.notice .notice-label { fill: var(--muted); font-size: 14px; font-weight: 700; }
+.notice .notice-value { font-family: var(--hand); font-size: 20px; }
+:lang(en) .notice .notice-title { font-size: 22px; letter-spacing: 0; }
+.ticket { position: absolute; left: 36%; top: 0; width: 28%; padding: .7em .9em .6em; background: var(--paper); font-size: clamp(9px, 2.5cqi, 13px); white-space: nowrap; line-height: 1.5; text-align: center; transform: rotate(3deg); box-shadow: 0 2px 6px rgb(30 43 39 / .25); clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
+.ticket div + div { display: flex; justify-content: space-between; padding: .3em 0; border-top: 1px dashed var(--rule); }
+.ticket-number { font-size: 3.3em; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 
 /* 食卓と届出用紙 */
 .desk { overflow-x: clip; padding: 4rem 1rem; border-top: 10px solid #7d4a22; background: #b87a45 repeating-linear-gradient(91deg, rgb(125 74 34 / .16) 0 2px, transparent 2px 23px, rgb(125 74 34 / .1) 23px 26px, transparent 26px 61px); scroll-margin-top: -1rem; }
@@ -169,13 +193,20 @@ a.button:not([href]) { opacity: .5; pointer-events: none; }
 @keyframes slam { from { transform: rotate(-4deg) scale(2.6); opacity: 0; } }
 
 @media (max-width: 46rem) {
-  .counter { padding-bottom: 3rem; }
-  .sign-number { width: 4.25rem; font-size: 2.75rem; }
-  .sign p { padding: .7rem 1.1rem; font-size: .875rem; }
-  .sign strong { font-size: 1.375rem; }
-  .counter-body { grid-template-columns: 1fr; margin-top: 2.25rem; }
-  .ticket { justify-self: end; width: 10.5rem; margin-top: -.5rem; }
-  .ticket-number { font-size: 3.25rem; }
+  .counter { grid-template: "head" "scene" "action" / minmax(0, 1fr); }
+  .sign { margin-top: .5rem; }
+  .sign::before, .sign::after { height: .75rem; }
+  .sign-number { width: 3.5rem; font-size: 2rem; }
+  .sign p { padding: .35rem .9rem; font-size: .75rem; }
+  .sign strong { font-size: 1.125rem; }
+  .counter h1, :lang(en) .counter h1 { margin-top: .9rem; font-size: min(1.625rem, 6.7vw); line-height: 1.35; }
+  .counter h1 .phrase { display: inline-block; }
+  .subheadline { margin: .25rem 0 .75rem; font-size: 1rem; }
+  .counter-scene { margin-inline: -1.25rem; border-bottom: 8px solid #7d4a22; }
+  .scene { overflow: hidden; clip-path: none; }
+  .counter-action { padding: 1rem 0 2.5rem; }
+  .counter-action .button { width: 100%; }
+  .assurance { font-size: .8125rem; line-height: 1.6; }
   .desk { padding: 2rem .6rem; }
   .paper { padding: 2.5rem 1.25rem; }
   main > .paper { margin-inline: .6rem; }
