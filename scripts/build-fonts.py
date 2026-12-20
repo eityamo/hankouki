@@ -22,6 +22,7 @@ FONTS = {
     "bold": ("SourceHanSans-Bold.ttc", False),
     "heavy": ("SourceHanSans-Heavy.ttc", False),
     "stamp": ("YujiSyuku-Regular.ttf", True),
+    "hand": ("Yomogi-Regular.ttf", True),
 }
 
 
@@ -94,7 +95,6 @@ def main(src, out, fixed_file):
         font = TTFont(src / file, fontNumber=0 if file.endswith(".ttc") else -1)
         available = set(font.getBestCmap())
         base = (common if full else fixed) & available
-        upm, os2 = font["head"].unitsPerEm, font["OS/2"]  # Prawn と同じく OS/2 の値を使う
         chunks = {}
         if full:
             for cp in sorted(available - base):
@@ -107,8 +107,6 @@ def main(src, out, fixed_file):
         jobs.append((tmp, d / "base.ttf", base, family))
         jobs += [(tmp, d / f"{k:x}.ttf", v, family) for k, v in chunks.items()]
         manifest[family] = {
-            "ascender": int(os2.sTypoAscender * 1000 / upm), "descender": int(os2.sTypoDescender * 1000 / upm),
-            "lineGap": int(os2.sTypoLineGap * 1000 / upm),
             "base": "".join(map(chr, sorted(base))), "chunks": [f"{k:x}" for k in chunks],
         }
         print(family, len(available), "chars", len(chunks), "chunks", flush=True)

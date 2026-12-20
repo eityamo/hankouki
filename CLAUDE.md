@@ -38,13 +38,13 @@ src/
 locales/            # 翻訳（{lang}.yml / views/ / attributes/）
 public/             # そのまま配信するファイル
 fonts/              # 分割前の元フォント
-test/fixtures/rails-draw-ops.json  # 旧 Rails 版の描画命令（PDF の正解データ）
+test/fixtures/draw-ops.json  # PDF の描画命令の記録（レイアウトの照合用）
 docs/               # 仕様書・ADR・TODO
 ```
 
 ## 注意事項
 
-- `layout.js` は旧 Rails 版（Prawn）の描画位置と一致することをテストしている。レイアウトを意図的に変えるときは正解データも更新する
+- PDF の届出用紙（`layout.js`）は、画面の用紙（`styles.css` の `.paper`）と見た目を揃える。描画位置はテストで記録と照合している。意図的に変えたら `UPDATE_FIXTURES=1 npm test` で記録し直す
 - 座標は PDF の左下が原点
 - 位置のテストだけでは字形の欠けに気付けない。PDF を変えたら画像にして目視も行う
 - `build-fonts.py` の `glyf.padding = 4` は消さない（pdf-lib のサブセット化で文字が消える）
