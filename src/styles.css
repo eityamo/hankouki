@@ -42,11 +42,11 @@ main { flex: 1 0 auto; }
 .button-plain:hover { background: var(--wall); }
 
 /* 窓口 */
-.counter { display: grid; grid-template: "head scene" auto "action scene" 1fr / minmax(0, 27fr) minmax(0, 32fr); column-gap: 2.5rem; max-width: 68rem; margin: auto; padding: 0 1.25rem; }
+.counter { display: grid; grid-template: "sign sign" auto "head scene" auto "action scene" 1fr / minmax(0, 27fr) minmax(0, 32fr); column-gap: 2.5rem; max-width: 68rem; margin: auto; padding: 0 1.25rem; }
 .counter-head { grid-area: head; }
 .counter-action { grid-area: action; padding-bottom: 2.5rem; }
 .counter-scene { container-type: inline-size; grid-area: scene; align-self: end; position: relative; }
-.sign { position: relative; display: flex; width: fit-content; margin-top: 1.25rem; background: var(--sign); color: #fff; border-radius: 4px; }
+.sign { position: relative; display: flex; grid-area: sign; justify-self: center; width: fit-content; margin-top: 1.25rem; background: var(--sign); color: #fff; border-radius: 4px; }
 .sign::before, .sign::after { content: ""; position: absolute; bottom: 100%; width: 3px; height: 1.25rem; background: var(--muted); }
 .sign::before { left: 15%; }
 .sign::after { right: 15%; }
@@ -63,13 +63,12 @@ main { flex: 1 0 auto; }
 /* 届を差し出す場面 */
 .scene { display: block; overflow: visible; clip-path: inset(0 -2rem); width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .scene .skin { fill: var(--paper); }
-.scene .child .top { fill: #4f8a75; }
-.scene .parent .top { fill: #f0e6d2; }
+.scene .top { fill: #4f8a75; }
 .scene .hair { fill: var(--ink); }
-.scene .parent .hair { fill: #5d6b65; }
 .scene .thin { stroke-width: 5; }
 .scene .dot { fill: var(--ink); stroke: none; }
-.scene .blush { stroke: var(--red); stroke-width: 3; }
+.scene .blush { fill: #f3b5a8; stroke: none; }
+.scene .blush-line { stroke: var(--red); stroke-width: 3; }
 .notice rect { fill: var(--paper); stroke-width: 5; }
 .notice path { stroke: var(--rule); stroke-width: 1.5; }
 .notice text { fill: var(--ink); stroke: none; }
@@ -78,7 +77,7 @@ main { flex: 1 0 auto; }
 .notice .notice-label { fill: var(--muted); font-size: 14px; font-weight: 700; }
 .notice .notice-value { font-family: var(--hand); font-size: 20px; }
 :lang(en) .notice .notice-title { font-size: 22px; letter-spacing: 0; }
-.ticket { position: absolute; left: 36%; top: 0; width: 28%; padding: .7em .9em .6em; background: var(--paper); font-size: clamp(9px, 2.5cqi, 13px); white-space: nowrap; line-height: 1.5; text-align: center; transform: rotate(3deg); box-shadow: 0 2px 6px rgb(30 43 39 / .25); clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
+.ticket { position: absolute; left: 69%; top: 4%; width: 28%; padding: .7em .9em .6em; background: var(--paper); font-size: clamp(9px, 2.5cqi, 13px); white-space: nowrap; line-height: 1.5; text-align: center; transform: rotate(3deg); box-shadow: 0 2px 6px rgb(30 43 39 / .25); clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
 .ticket div + div { display: flex; justify-content: space-between; padding: .3em 0; border-top: 1px dashed var(--rule); }
 .ticket-number { font-size: 3.3em; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 
@@ -193,7 +192,7 @@ a.button:not([href]) { opacity: .5; pointer-events: none; }
 @keyframes slam { from { transform: rotate(-4deg) scale(2.6); opacity: 0; } }
 
 @media (max-width: 46rem) {
-  .counter { grid-template: "head" "scene" "action" / minmax(0, 1fr); }
+  .counter { grid-template: "sign" "head" "scene" "action" / minmax(0, 1fr); }
   .sign { margin-top: .5rem; }
   .sign::before, .sign::after { height: .75rem; }
   .sign-number { width: 3.5rem; font-size: 2rem; }

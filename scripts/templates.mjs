@@ -138,11 +138,11 @@ export function formBody(t, { assets, locale, site }) {
     </fieldset>`;
   const note = (s) => `<li>${esc(s.replace(/^※\s*/, ""))}</li>`;
   return `<section class="counter">
+  <div class="sign">
+    <span class="sign-number">3</span>
+    <p><strong>${esc(c.window)}</strong><span>${esc(c.window_task)}</span></p>
+  </div>
   <div class="counter-head">
-    <div class="sign">
-      <span class="sign-number">3</span>
-      <p><strong>${esc(c.window)}</strong><span>${esc(c.window_task)}</span></p>
-    </div>
     <h1>${phrases(c.headline)}</h1>
     <p class="subheadline">${phrases(c.subheadline)}</p>
   </div>
