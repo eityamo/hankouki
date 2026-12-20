@@ -35,7 +35,7 @@ h1 span { display: block; }
 .host { position: absolute; left: 64px; top: 545px; color: #fff; font-size: 32px; line-height: 1.4; }
 </style><div class="desk"></div>${svg(list)}
 <div class="sign"><b>3</b><span>${esc(t.counter.window)}</span></div>
-<h1>${t.counter.subheadline.split("|").map((p) => `<span>${esc(p)}</span>`).join("")}</h1>
+<h1>${t.counter.headline.split("|").map((p) => `<span>${esc(p)}</span>`).join("")}</h1>
 <p class="sub">${esc(t.ogp.sub)}</p><p class="host">${host}</p></html>`;
 
 const tmp = mkdtempSync(`${tmpdir()}/hankouki-ogp-`);

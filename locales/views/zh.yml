@@ -24,11 +24,10 @@ zh:
     blank: "%{field}不能为空"
     unsupported_chars: "包含 PDF 无法使用的字符：%{chars}"
     noscript: "请启用 JavaScript 以生成 PDF。"
-  counter: ##窓口をモチーフにした画面の文言（headline と subheadline の | は改行位置、sample_ はファーストビューの届の記入例）
+  counter: ##窓口をモチーフにした画面の文言（headline の | は改行位置、sample_ はファーストビューの届の記入例）
     window: "叛逆期科"
     window_task: "叛逆期的开始、延长、缩短"
-    headline: "一开口就吵架。|请走书面流程。"
-    subheadline: "想叛逆？|请先提交申报。"
+    headline: "想叛逆？|请先提交申报。"
     sample: "填写示例"
     sample_period: "初二春天起，结束面议"
     sample_parent: "老妈（本人不同意）"

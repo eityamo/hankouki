@@ -24,11 +24,10 @@ ja:
     blank: "%{field}を入力してください"
     unsupported_chars: "PDFに使えない文字が含まれています: %{chars}"
     noscript: "PDFの作成にはJavaScriptを有効にしてください。"
-  counter: ##窓口をモチーフにした画面の文言（headline と subheadline の | は改行位置、sample_ はファーストビューの届の記入例）
+  counter: ##窓口をモチーフにした画面の文言（headline の | は改行位置、sample_ はファーストビューの届の記入例）
     window: "反抗期課"
     window_task: "反抗期の開始・延長・短縮"
-    headline: "口で言うと、|ケンカになる。|だから、書類で。"
-    subheadline: "反抗するなら、|届を出してから。"
+    headline: "反抗するなら、|届を出してから。"
     sample: "記入例"
     sample_period: "中2の春から 都度相談"
     sample_parent: "おかん（呼ばれたくない）"

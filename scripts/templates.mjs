@@ -144,7 +144,6 @@ export function formBody(t, { assets, locale, site }) {
   </div>
   <div class="counter-head">
     <h1>${phrases(c.headline)}</h1>
-    <p class="subheadline">${phrases(c.subheadline)}</p>
   </div>
   <div class="counter-scene">
     ${scene(t)}

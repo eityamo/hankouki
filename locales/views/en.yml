@@ -24,11 +24,10 @@ en:
     blank: "%{field} can't be blank"
     unsupported_chars: "These characters cannot be used in the PDF: %{chars}"
     noscript: "Please enable JavaScript to create the PDF."
-  counter: ##窓口をモチーフにした画面の文言（headline と subheadline の | は改行位置、sample_ はファーストビューの届の記入例）
+  counter: ##窓口をモチーフにした画面の文言（headline の | は改行位置、sample_ はファーストビューの届の記入例）
     window: "Rebellion Office"
     window_task: "Start, extend or shorten a rebellion"
-    headline: "Say it out loud,|it’s a fight.|So put it in writing."
-    subheadline: "Want to rebel?|File the form first."
+    headline: "Want to rebel?|File the form first."
     sample: "SAMPLE"
     sample_period: "Since 8th grade. End TBD"
     sample_parent: "“Bruh” (parent objects)"
