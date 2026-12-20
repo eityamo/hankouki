@@ -1,6 +1,9 @@
 import { messages } from "virtual:messages";
 import { formatDate, localDate } from "./dates.js";
 
+// 画面用の書体を有効にする（media="print" で読み込み、最初の描画を待たせない）
+document.querySelector("link[data-fonts]").media = "all";
+
 const root = document.documentElement;
 const locale = root.lang;
 
@@ -9,13 +12,6 @@ const wanted = new URLSearchParams(location.search).get("locale");
 if (wanted in messages && wanted !== locale) {
   const page = location.pathname.replace(/^\/(ja|en|zh)(?=\/|$)/, "").replace(/\/$/, "");
   location.replace(`/${wanted}${page}`);
-}
-
-if (root.dataset.ga) {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag("js", new Date());
-  window.gtag("config", root.dataset.ga);
 }
 
 for (const el of document.querySelectorAll("[data-year]")) el.textContent = new Date().getFullYear();

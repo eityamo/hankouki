@@ -37,7 +37,7 @@ for (const locale of LOCALES) {
 
   test(`OGP のタグと画像がそろっている: ${locale}`, () => {
     const t = loadLocale(locale);
-    const site = { url: "https://example.com", ga: "", twitterHandle: "@x", xUrl: "https://x.com/x" };
+    const site = { url: "https://example.com", twitterHandle: "@x", xUrl: "https://x.com/x" };
     const html = page({ t, locale, path: "", title: "t", body: "", site, assets: {} });
     for (const tag of ["og:image", "twitter:image"]) assert.ok(html.includes(`"${tag}" content="https://example.com/images/ogp-${locale}.png"`));
     const png = readFileSync(`${ROOT}public/images/ogp-${locale}.png`);

@@ -7,7 +7,7 @@
   "theme_color": "#d6e6dc",
   "icons": [
     {
-      "src": "/images/children_crossing.png",
+      "src": "/images/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     }

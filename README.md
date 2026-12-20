@@ -27,7 +27,9 @@ npm test         # PDF の描画位置・字形・翻訳キーのテスト
 npm run deploy   # ビルド・テスト後に本番へ公開（要 npx wrangler login）
 ```
 
-公開 URL を変える場合は `SITE_URL`、Google アナリティクスを使う場合は `GA_TRACKING_ID` をビルド時の環境変数で指定する。
+公開 URL を変える場合は、ビルド時の環境変数 `SITE_URL` で指定する。
+
+アクセス解析は Cloudflare Web Analytics。計測のスクリプトは Cloudflare Pages が配信時に入れるので、コードには含まれない（有効にする手順は `docs/marketing.md`）。
 
 ## ライセンス
 
