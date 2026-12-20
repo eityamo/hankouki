@@ -30,6 +30,7 @@ function setupForm(form) {
   const result = form.querySelector("[data-result]");
   const load = () => import("./generate.js");
   let url;
+  const share = setupShare(form.querySelector("[data-share]"), t, load);
 
   form.fromdate.value ||= localDate();
   form.todate.value ||= localDate(1);
@@ -49,7 +50,11 @@ function setupForm(form) {
   form.stamp.addEventListener("input", showSeal);
   showSeal();
   // 届出後に書き直したら、前の PDF は渡さない
-  form.addEventListener("input", () => { result.hidden = true; });
+  form.addEventListener("input", (event) => {
+    if (result.contains(event.target)) return;
+    result.hidden = true;
+    share.clear();
+  });
 
   // 入力を始めたら PDF ライブラリを先読みする（失敗しても送信時に再試行される）
   form.addEventListener("focusin", () => load().catch(() => {}), { once: true });
@@ -74,6 +79,7 @@ function setupForm(form) {
     const invalid = validate(input);
     showErrors(invalid);
     result.hidden = true;
+    share.clear();
     if (invalid.length > 0) return;
 
     button.disabled = true;
@@ -82,9 +88,10 @@ function setupForm(form) {
       const blob = await (await load()).generate(input, locale);
       if (url) URL.revokeObjectURL(url);
       url = URL.createObjectURL(blob);
-      for (const a of result.querySelectorAll("a")) a.href = url;
+      for (const a of result.querySelectorAll("[data-pdf-link]")) a.href = url;
       result.querySelector("[data-stamp-date]").textContent = localDate().replaceAll("-", ".");
       result.hidden = false;
+      share.show(input);
       result.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (e) {
       if (!e.chars) console.error(e);
@@ -94,4 +101,85 @@ function setupForm(form) {
       button.textContent = t.pdf;
     }
   });
+}
+
+// 届の画像を作って見せ、シェア・保存できるようにする。画像もブラウザの中だけで作る
+function setupShare(root, t, load) {
+  const $ = (name) => root.querySelector(`[data-share-${name}]`);
+  const [personal, remark, warning, preview, error, send, save, post] = ["personal", "remark", "warning", "preview", "error", "send", "save", "post"].map($);
+  let input;
+  let file;
+  let url;
+  let run = 0;
+
+  // 前の画像を渡せないようにする。作成中の画像も、run が変わるので使われない
+  function reset() {
+    run += 1;
+    file = null;
+    send.disabled = true;
+    save.removeAttribute("href");
+    if (url) URL.revokeObjectURL(url);
+    url = null;
+    error.hidden = true;
+  }
+
+  function clear() {
+    reset();
+    input = null;
+    preview.replaceChildren();
+  }
+
+  async function render() {
+    reset();
+    const current = run;
+    const mask = { personal: personal.checked, remark: remark.checked };
+    warning.hidden = mask.personal && (mask.remark || input.remark.trim() === "");
+    root.setAttribute("aria-busy", "true");
+    try {
+      const { preview: canvas, blob } = await (await load()).generateImage(input, locale, mask);
+      if (current !== run) return;
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", t.share_preview);
+      preview.replaceChildren(canvas);
+      file = new File([blob], "hankouki.png", { type: "image/png" });
+      url = URL.createObjectURL(file);
+      save.href = url;
+      send.disabled = false;
+      // スマホは共有メニューへ画像ごと渡す。それ以外は画像の保存と X の投稿画面にする
+      const native = matchMedia("(pointer: coarse)").matches && Boolean(navigator.canShare?.({ files: [file] }));
+      send.hidden = !native;
+      post.hidden = native;
+    } catch (e) {
+      if (current !== run) return;
+      console.error(e);
+      preview.replaceChildren();
+      error.hidden = false;
+    } finally {
+      if (current === run) root.removeAttribute("aria-busy");
+    }
+  }
+
+  personal.addEventListener("change", render);
+  remark.addEventListener("change", render);
+  send.addEventListener("click", async () => {
+    if (!file) return;
+    try {
+      await navigator.share({ files: [file], text: `${t.share_text}\n${root.dataset.url}` });
+    } catch (e) {
+      // 利用者が閉じただけのときは何もしない
+      if (e.name !== "AbortError") post.hidden = false;
+    }
+  });
+
+  return {
+    clear,
+    // 届け出るたびに、伏せる設定へ戻す
+    show(filed) {
+      input = filed;
+      personal.checked = true;
+      remark.checked = filed.remark.trim() !== "";
+      remark.closest("label").hidden = !remark.checked;
+      render();
+    },
+  };
 }

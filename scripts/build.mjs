@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 import { FONTS, loadLocale, pdfStrings, ROOT, uiMessages } from "./common.mjs";
-import { articlesBody, formBody, LOCALES, notFoundBody, page } from "./templates.mjs";
+import { articlesBody, formBody, LOCALES, notFoundBody, page, privacyBody } from "./templates.mjs";
 
 const DIST = `${ROOT}dist`;
 const site = {
@@ -45,6 +45,7 @@ const virtual = {
   "virtual:messages": `export const messages = ${JSON.stringify(each(uiMessages))};`,
   "virtual:site": `export const FONT_BASE = ${JSON.stringify(fontBase)};
 export const FINGERPRINT_URL = ${JSON.stringify(fingerprintUrl)};
+export const SITE_HOST = ${JSON.stringify(new URL(site.url).host)};
 export const manifest = ${manifestText};
 export const strings = ${JSON.stringify(each(pdfStrings))};`,
 };
@@ -68,11 +69,11 @@ write(assets.css.slice(1), css);
 for (const [locale, t] of Object.entries(locales)) {
   const base = { t, locale, site, assets };
   const d = t.defaults;
-  const top = page({ ...base, path: "", title: `${d.site} | ${d.title}`, body: formBody(t, assets) });
+  const top = page({ ...base, path: "", title: `${d.site} | ${d.title}`, body: formBody(t, { assets, locale, site }) });
   write(`${locale}.html`, top);
   if (locale === "ja") write("index.html", top);
   write(`${locale}/terms.html`, page({ ...base, path: "/terms", title: `${d.terms} | ${d.title}`, body: articlesBody(t.records.terms), noindex: true }));
-  write(`${locale}/privacy_policy.html`, page({ ...base, path: "/privacy_policy", title: `${d.privacy} | ${d.title}`, body: articlesBody(t.records.privacy_policy), noindex: true }));
+  write(`${locale}/privacy_policy.html`, page({ ...base, path: "/privacy_policy", title: `${d.privacy} | ${d.title}`, body: privacyBody(t.records.privacy_policy, site), noindex: true }));
   const notFound = page({ ...base, path: "", title: `404 | ${d.title}`, body: notFoundBody(t, locale), noindex: true });
   write(`${locale}/404.html`, notFound);
   if (locale === "ja") write("404.html", notFound);

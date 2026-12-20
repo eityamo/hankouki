@@ -62,14 +62,18 @@ main { flex: 1 0 auto; }
 .desk { overflow-x: clip; padding: 4rem 1rem; border-top: 10px solid #7d4a22; background: #b87a45 repeating-linear-gradient(91deg, rgb(125 74 34 / .16) 0 2px, transparent 2px 23px, rgb(125 74 34 / .1) 23px 26px, transparent 26px 61px); scroll-margin-top: -1rem; }
 .paper { position: relative; max-width: 46rem; margin: auto; padding: 4rem 4.5rem; background: var(--paper); box-shadow: 0 2px 3px rgb(60 30 10 / .3), 0 14px 34px rgb(60 30 10 / .3); }
 .paper > h2 { text-align: center; font-size: 1.75rem; font-weight: 700; letter-spacing: .12em; }
+.private { display: flex; align-items: center; gap: .7rem; margin-bottom: 2rem; padding: .7rem 1rem; border: 2px solid var(--sign); border-radius: 4px; color: var(--sign); line-height: 1.5; }
+.private svg { flex: none; width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.private span { font-size: .9375rem; }
+.private strong { display: block; font-size: 1.0625rem; }
 .paper-date { min-height: 1.75em; margin-top: .75rem; text-align: right; }
 .declaration { margin: 1rem 0 2rem; text-align: center; text-wrap: balance; }
 .row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; margin-top: 1.5rem; }
 .item { font-weight: 700; line-height: 1.4; }
 fieldset.row .item { float: left; display: contents; }
-.paper input:not([type=radio]), .paper textarea { width: 100%; min-height: 46px; padding: .3rem .4rem; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: transparent; color: var(--pencil); font-family: var(--hand); font-size: 1.375rem; line-height: 1.5; }
+.paper input:not([type=radio], [type=checkbox]), .paper textarea { width: 100%; min-height: 46px; padding: .3rem .4rem; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: transparent; color: var(--pencil); font-family: var(--hand); font-size: 1.375rem; line-height: 1.5; }
 .paper input::placeholder, .paper textarea::placeholder { color: #69757b; font-family: var(--office); font-size: .9375rem; }
-.paper input:not([type=radio]):focus, .paper textarea:focus { outline: none; background: #fff3bf; box-shadow: 0 2px var(--ink); }
+.paper input:not([type=radio], [type=checkbox]):focus, .paper textarea:focus { outline: none; background: #fff3bf; box-shadow: 0 2px var(--ink); }
 .paper textarea { display: block; resize: vertical; }
 .name-line { display: flex; align-items: baseline; gap: 1.25rem; }
 .age { display: flex; align-items: baseline; gap: .4rem; white-space: nowrap; }
@@ -124,6 +128,17 @@ fieldset.row .item { float: left; display: contents; }
 .date-stamp .label.narrow { font-size: 14px; }
 .receipt .date-stamp { animation: slam .32s cubic-bezier(.5, 0, 1, .6) .1s backwards; }
 
+/* 画像でシェア */
+.share { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: center; gap: 1.75rem; margin: 4rem -4.5rem -4rem; padding: 2rem 4.5rem 2.5rem; border-top: 2px dashed var(--rule); }
+.share h3 { margin-bottom: .25rem; font-size: 1.25rem; font-weight: 700; }
+.share-preview { aspect-ratio: 3 / 4; background: #fff; box-shadow: 0 1px 5px rgb(30 43 39 / .35); }
+.share-preview canvas { display: block; width: 100%; height: auto; }
+.share[aria-busy] .share-preview { opacity: .4; }
+.check { display: flex; align-items: center; gap: .6rem; min-height: 44px; line-height: 1.4; cursor: pointer; }
+.check input { flex: none; width: 1.25rem; height: 1.25rem; accent-color: var(--sign); }
+.share-warning { color: #8f1f1b; font-weight: 700; }
+a.button:not([href]) { opacity: .5; pointer-events: none; }
+
 /* 掲示 */
 .board { display: grid; grid-template-columns: 1.7fr 1fr; gap: 3rem 4rem; max-width: 68rem; margin: auto; padding: 4rem 1.25rem; }
 .board h2 { margin-bottom: 1.25rem; font-size: 1.375rem; font-weight: 700; line-height: 1.5; }
@@ -169,6 +184,8 @@ fieldset.row .item { float: left; display: contents; }
   .choice { padding: 0 .6rem; min-width: 56px; }
   .receipt { grid-template-columns: 1fr; justify-items: center; margin: 2rem -1.25rem -2.5rem; padding: 2rem 1.25rem; text-align: center; }
   .receipt-actions { justify-content: center; }
+  .share { grid-template-columns: 1fr; margin: 2.5rem -1.25rem -2.5rem; padding: 2rem 1.25rem; }
+  .share-preview { width: min(15rem, 100%); margin: auto; }
   .board { grid-template-columns: 1fr; padding-block: 3rem; }
 }
 @media (prefers-reduced-motion: reduce) {

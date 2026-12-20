@@ -57,9 +57,10 @@ function wrap(text, width, widthOf) {
  * @param t       その言語の文言
  * @param today   届出日 "YYYY-MM-DD"
  * @param hand    記入欄ごとの書体 { myname, old, yourname, remark }
+ * @param mask    黒塗りにする項目 { personal, remark }（シェア用の画像だけ。値は呼び出し側で取り除いておく）
  * @param measure (書体, 文字列) => 1pt あたりの幅
  */
-export function layout({ input, t, today, formatDate, hand, measure }) {
+export function layout({ input, t, today, formatDate, hand, mask = {}, measure }) {
   const ops = [];
 
   // 1 行の文字。max に収まらなければ縮める。y はベースライン
@@ -75,6 +76,9 @@ export function layout({ input, t, today, formatDate, hand, measure }) {
   const label = (value, y) => text("bold", value, LEFT, y, { max: FIELD - LEFT - 10 });
   const written = (font, value, x, y, opts) => text(font, value, x, y, { size: 16, color: "pencil", ...opts });
 
+  // 黒塗り。元の文字数が分からないよう、長さは固定にする
+  const bar = (x, y, w, h = 17) => ops.push({ op: "bar", x, y, w, h });
+
   const center = (LEFT + RIGHT) / 2;
   text("heavy", t.site, center, 742, { size: 26, max: RIGHT - LEFT, align: "center" });
   text("light", formatDate(today), RIGHT, 706, { max: 200, align: "right" });
@@ -88,6 +92,11 @@ export function layout({ input, t, today, formatDate, hand, measure }) {
   rule(415, 447, 608);
   written(hand.old, input.old, 431, 614, { max: 28, align: "center" });
   text("bold", t.age_unit, 451, 614, { max: 14 });
+  if (mask.personal) {
+    bar(FIELD + 6, 612, 96);
+    bar(420, 612, 22);
+    bar(FIELD + 6, 472, 96);
+  }
   text("light", t.seal, SEAL.x, SEAL.y - 4.5, { max: 36, align: "center", color: "gray" });
   seal([...(input.stamp ?? "")].slice(0, 4));
 
@@ -141,6 +150,7 @@ export function layout({ input, t, today, formatDate, hand, measure }) {
     }
     const leading = REMARK.height / rows;
     for (let i = 1; i <= rows; i++) rule(FIELD, RIGHT, REMARK.top - leading * i, i < rows ? "gray" : undefined);
+    if (mask.remark) [250, 290, 130].forEach((w, i) => bar(FIELD + 6, REMARK.top - leading * (i + 1) + 4, w, 14));
     lines().slice(0, rows).forEach((line, i) => written(hand.remark, line, FIELD + 6, REMARK.top - leading * (i + 1) + leading * 0.27, { size, max: width + 1 }));
   }
 

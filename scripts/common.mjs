@@ -27,6 +27,7 @@ export function uiMessages(t, locale) {
   return {
     myname: a.myname, yourname: a.yourname, pdf: t.records.new.pdf, pdf_submitting: t.records.new.pdf_submitting,
     pdf_error: t.defaults.pdf_error, error_title: t.defaults.error_title, blank: t.static.blank, unsupported_chars: t.static.unsupported_chars,
+    share_text: t.share.text, share_preview: t.share.preview,
     end_before_start: a.todate + (locale === "en" ? " " : "") + t.errors.messages.end_before_start,
   };
 }
