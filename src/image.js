@@ -1,5 +1,4 @@
 // 届出用紙を画像にするための図形。PDF と同じ描画命令を、文字も含めてパスに変換する。
-// 画面（canvas）と OGP 画像（scripts/ogp.mjs の SVG）で共用する。
 import { circlePath, roundRectPath } from "./circles.js";
 
 const COLORS = { red: "#ce3337", pencil: "#3b4148", gray: "#b3bdb8" };

@@ -72,11 +72,9 @@ en:
     post_hint: "Attach the saved image to your post on X."
     error: "The image could not be created. You can still use the PDF."
     text: "A Rebellion Notice has been filed. #RebellionNotice"
-  ogp: ##リンクを貼ったときのカード（sub と remark は画像の中の文言）
+  ogp: ##リンクを貼ったときのカード（画像の見出しは counter.headline）
     title: "Want to rebel? File the form first. | Rebellion Notice"
-    image_alt: "A sample Rebellion Notice with the names blacked out"
-    sub: "Fill it in, print it, hand it to your parents."
-    remark: "Please knock before you come in. If I do not answer, I am not angry."
+    image_alt: "The headline “Want to rebel? File the form first.” beside a hand holding out a Rebellion Notice through the gap of a door marked KEEP OUT"
   records:
     new:
       title: "LITTLE REBELLION"

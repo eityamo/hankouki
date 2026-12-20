@@ -30,13 +30,14 @@ npm run deploy   # ビルド・テスト後に本番へ公開
 scripts/
   build.mjs         # dist/ を生成（HTML・JS・CSS・_headers・_redirects）
   templates.mjs     # ページの HTML
+  scene.mjs         # ドアの絵（ファーストビューと OGP で共用。色は styles.css の .scene）
   ogp.mjs           # OGP 画像を生成
   build-fonts.py    # フォントを文字コードごとに分割
 src/
   main.js           # フォームの動作
   generate.js       # 送信時に読み込む PDF 生成の入口
   layout.js         # PDF の配置計算（ハンコを含む）
-  image.js          # PDF と同じ描画命令を画像用の図形に変換（シェア画像と OGP で共用）
+  image.js          # PDF と同じ描画命令を画像用の図形に変換（届のシェア画像用）
   pdf.js            # フォントの読み分けと PDF 出力
 locales/            # 翻訳（{lang}.yml / views/ / attributes/）
 public/             # そのまま配信するファイル
