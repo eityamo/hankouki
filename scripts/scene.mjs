@@ -1,6 +1,6 @@
 // ファーストビューの絵。「入るな」の札が下がったドアの隙間から、袖と手だけが出て届を差し出す。
-// 座標は viewBox（640×480）。奥から DOOR・ARM → 届（文言は locales）→ THUMB の順に重ね、親指が届の手前、ほかの指が裏に回ってつまむ形になる。
-// 色と線は styles.css の .scene（CSP のため style 属性は使えない）。右上は受付番号の札（HTML）のために空けておく
+// 座標は viewBox（幅 600、高さ 480）。奥から DOOR・ARM → 届（文言は locales）→ THUMB の順に重ね、親指が届の手前、ほかの指が裏に回ってつまむ形になる。
+// 色と線は styles.css の .scene（CSP のため style 属性は使えない）
 import { esc } from "./templates.mjs";
 
 const DOOR = `<path d="M-20 424H660"/>
@@ -19,9 +19,8 @@ const THUMB = `<path class="skin" d="M236 324C248 312 260 315 271 321L285 327C29
 
 export function scene(t) {
   const c = t.counter;
-  const a = t.activemodel.attributes.records_form;
-  const rows = [[a.fromdate, c.sample_period], [a.yourname, c.sample_parent], [a.getup, c.sample_getup]];
-  return `<svg class="scene" viewBox="0 0 640 480" role="img" aria-label="${esc(c.scene_alt)}">
+  const title = t.defaults.site.split(" "); // 英語は 2 行にする
+  return `<svg class="scene" viewBox="-8 0 600 480" role="img" aria-label="${esc(c.scene_alt)}">
   ${DOOR}
   <g class="door-sign" transform="rotate(-5 102 150)">
     <path class="thin" d="M102 96V122"/>
@@ -29,12 +28,11 @@ export function scene(t) {
     <text x="102" y="163">${esc(c.scene_sign)}</text>
   </g>
   ${ARM}
-  <g class="notice-zoom"><g class="notice" transform="translate(104 -76) rotate(3 320 371)">
-    <rect x="162" y="236" width="294" height="270"/>
-    <text x="320" y="283" class="notice-title">${esc(t.defaults.site)}</text>
-    <text x="176" y="256" class="notice-sample">${esc(c.sample)}</text>
-    ${rows.map(([label, value], i) => `<text x="202" y="${308 + i * 62}" class="notice-label">${esc(label)}</text><text x="202" y="${332 + i * 62}" class="notice-value">${esc(value)}</text><path d="M200 ${341 + i * 62}H440"/>`).join("\n    ")}
-  </g></g>
+  <g class="notice" transform="translate(104 -76) rotate(3 320 371)">
+    <rect x="162" y="168" width="294" height="342"/>
+    ${title.map((line, i) => `<text x="309" y="${258 + (i - (title.length - 1) / 2) * 46}">${esc(line)}</text>`).join("")}
+    <path d="M206 318H412M206 362H412M206 406H412M206 450H330"/>
+  </g>
   ${THUMB}
 </svg>`;
 }

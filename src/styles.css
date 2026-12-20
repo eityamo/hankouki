@@ -41,19 +41,16 @@ main { flex: 1 0 auto; }
 .button-plain { background: none; color: var(--sign); box-shadow: inset 0 0 0 2px var(--sign); }
 .button-plain:hover { background: var(--wall); }
 
-/* 窓口 */
-.counter { display: grid; grid-template: "sign sign" auto "head scene" 1fr "action scene" 1fr / minmax(0, 27fr) minmax(0, 32fr); column-gap: 2.5rem; max-width: 68rem; margin: auto; padding: 0 1.25rem; }
+/* 窓口。画面の高さいっぱいに取り、下には食卓の端だけをのぞかせる（4.75rem はヘッダーの高さ） */
+.counter { display: grid; min-height: calc(100svh - 4.75rem - var(--peek)); --peek: 3.5rem; grid-template: "head scene" 1fr "action scene" 1fr / minmax(0, 27fr) minmax(0, 32fr); column-gap: 2.5rem; max-width: 68rem; margin: auto; padding: 1rem 1.25rem; }
 .counter-head { grid-area: head; align-self: end; }
-.counter-action { grid-area: action; padding-bottom: 2.5rem; }
-.counter-scene { container-type: inline-size; grid-area: scene; align-self: end; position: relative; }
-.sign { position: relative; display: flex; grid-area: sign; justify-self: center; width: fit-content; margin-top: 1.25rem; background: var(--sign); color: #fff; border-radius: 4px; }
-.sign::before, .sign::after { content: ""; position: absolute; bottom: 100%; width: 3px; height: 1.25rem; background: var(--muted); }
-.sign::before { left: 15%; }
-.sign::after { right: 15%; }
-.sign-number { display: grid; place-items: center; width: 4.5rem; background: var(--yellow); color: var(--ink); font-size: 2.75rem; font-weight: 700; line-height: 1; border-radius: 4px 0 0 4px; }
+.counter-action { grid-area: action; }
+.counter-scene { grid-area: scene; align-self: center; }
+.sign { display: flex; max-width: 46rem; margin: auto; background: var(--sign); color: #fff; }
+.sign-number { display: grid; place-items: center; width: 4.5rem; background: var(--yellow); color: var(--ink); font-size: 2.75rem; font-weight: 700; line-height: 1; }
 .sign p { padding: .6rem 1.25rem; font-size: .875rem; line-height: 1.4; }
 .sign strong { display: block; font-size: 1.375rem; }
-.counter h1 { margin: 2rem 0 1.5rem; font-size: clamp(2rem, 4.3vw, 3.4rem); font-weight: 700; line-height: 1.3; }
+.counter h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 4.3vw, 3.4rem); font-weight: 700; line-height: 1.3; }
 .counter h1 .phrase { display: block; }
 :lang(en) .counter h1 { font-size: clamp(1.75rem, 3.3vw, 2.6rem); }
 .assurance { margin-top: .75rem; color: var(--muted); font-size: .875rem; }
@@ -73,20 +70,17 @@ main { flex: 1 0 auto; }
 :lang(en) .door-sign text { font-size: 20px; }
 :lang(zh) .door-sign text { font-size: 28px; }
 .notice rect { fill: var(--paper); stroke-width: 5; }
-.notice path { stroke: var(--rule); stroke-width: 1.5; }
-.notice text { fill: var(--ink); stroke: none; }
-.notice .notice-title { font-size: 27px; font-weight: 700; text-anchor: middle; letter-spacing: .08em; }
-.notice .notice-sample { fill: var(--red); font-size: 13px; font-weight: 700; }
-.notice .notice-label { fill: var(--muted); font-size: 14px; font-weight: 700; }
-.notice .notice-value { font-family: var(--hand); font-size: 20px; }
-:lang(en) .notice .notice-title { font-size: 22px; letter-spacing: 0; }
-.ticket { position: absolute; left: 69%; top: 4%; width: 28%; padding: .7em .9em .6em; background: var(--paper); font-size: clamp(9px, 2.5cqi, 13px); white-space: nowrap; line-height: 1.5; text-align: center; transform: rotate(3deg); box-shadow: 0 2px 6px rgb(30 43 39 / .25); clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
-.ticket div + div { display: flex; justify-content: space-between; padding: .3em 0; border-top: 1px dashed var(--rule); }
+.notice path { stroke: var(--rule); stroke-width: 3; }
+.notice text { fill: var(--ink); stroke: none; font-size: 46px; font-weight: 700; text-anchor: middle; letter-spacing: .08em; }
+:lang(en) .notice text { font-size: 37px; letter-spacing: .02em; }
+.ticket { flex: none; width: 9.5rem; padding: .7em .9em .6em; background: var(--paper); font-size: .8125rem; white-space: nowrap; line-height: 1.5; text-align: center; transform: rotate(3deg); box-shadow: 0 2px 6px rgb(30 43 39 / .25); clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
+.ticket div + div { display: flex; justify-content: space-between; gap: .4em; padding: .3em 0; border-top: 1px dashed var(--rule); }
 .ticket-number { font-size: 3.3em; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 
 /* 食卓と届出用紙 */
 .desk { overflow-x: clip; padding: 4rem 1rem; border-top: 10px solid #7d4a22; background: #b87a45 repeating-linear-gradient(91deg, rgb(125 74 34 / .16) 0 2px, transparent 2px 23px, rgb(125 74 34 / .1) 23px 26px, transparent 26px 61px); }
-.guide { max-width: 46rem; margin: 0 auto 1.5rem; padding: 1rem 1.5rem; background: var(--paper); box-shadow: 0 2px 3px rgb(60 30 10 / .3); font-size: .9375rem; }
+.reception { display: flex; align-items: center; gap: 1.5rem; max-width: 46rem; margin: 0 auto 2rem; }
+.guide { flex: 1; padding: 1rem 1.5rem; background: var(--paper); box-shadow: 0 2px 3px rgb(60 30 10 / .3); font-size: .9375rem; }
 #form { scroll-margin-top: 1.5rem; }
 .paper { position: relative; max-width: 46rem; margin: auto; padding: 4rem 4.5rem; background: var(--paper); box-shadow: 0 2px 3px rgb(60 30 10 / .3), 0 14px 34px rgb(60 30 10 / .3); }
 .paper > h2 { text-align: center; font-size: 1.75rem; font-weight: 700; letter-spacing: .12em; }
@@ -110,6 +104,8 @@ fieldset.row .item { float: left; display: contents; }
 .period { display: grid; gap: .5rem; }
 .paper .period input { width: 13rem; max-width: 80%; }
 .seal-line { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; align-items: center; gap: 1rem; }
+.hint span { font-family: var(--hand); font-size: 1rem; }
+.choices .hint { width: 100%; margin-top: 0; }
 .hint { margin-top: .35rem; color: var(--muted); font-size: .875rem; line-height: 1.6; }
 
 /* ハンコ（PDF と同じ形） */
@@ -129,7 +125,7 @@ fieldset.row .item { float: left; display: contents; }
 /* 手書きの丸で選ぶ */
 .choices { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .choice { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 64px; padding: 0 .75rem; cursor: pointer; }
-.choice:not(:last-child)::after { content: "・"; position: absolute; right: -1.125rem; }
+.choice:has(+ .choice)::after { content: "・"; position: absolute; right: -1.125rem; }
 .choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .choice svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--pencil); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; overflow: visible; }
 .choice path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
@@ -197,35 +193,33 @@ a.button:not([href]) { opacity: .5; pointer-events: none; }
 @keyframes slam { from { transform: rotate(-4deg) scale(2.6); opacity: 0; } }
 
 @media (max-width: 46rem) {
-  .counter { grid-template: "sign" "head" "scene" "action" / minmax(0, 1fr); }
-  .sign { margin-top: .5rem; }
-  .sign::before, .sign::after { height: .75rem; }
+  .counter { --peek: 1.75rem; grid-template: "head" "scene" "action" / minmax(0, 1fr); align-content: space-evenly; padding-block: .75rem 1.5rem; }
   .sign-number { width: 3.5rem; font-size: 2rem; }
   .sign p { padding: .35rem .9rem; font-size: .75rem; }
   .sign strong { font-size: 1.125rem; }
-  .counter h1, :lang(en) .counter h1 { margin: 1rem 0 1.25rem; font-size: min(2.5rem, 10.2vw); line-height: 1.3; text-align: center; }
+  .counter h1, :lang(en) .counter h1 { margin: 0 0 1.25rem; font-size: min(2.5rem, 10.2vw); line-height: 1.3; text-align: center; }
   :lang(en) .counter h1 { font-size: min(2.1rem, 8.2vw); }
-  .counter-scene { justify-self: center; width: min(100% + 2.5rem, 26rem); margin-inline: -1.25rem; }
-  /* 届の文字を読めるように、手でつまんだ所を中心に拡大し、番号札はそのぶん上へ逃がす */
-  .notice-zoom { transform: scale(1.12); transform-origin: 268px 345px; }
-  .ticket { top: -6%; }
+  /* 背の低い画面では、ボタンとその下の1行が収まるように絵を縮める */
+  .counter-scene { justify-self: center; width: min(100% + 2.5rem, 26rem, max(15rem, (100svh - 20.5rem) * 1.25)); margin-inline: -1.25rem; }
   .scene { overflow: hidden; clip-path: none; }
-  .counter-action { padding: .75rem 0 2.25rem; }
+  .counter-action { padding-top: .75rem; }
   .counter-action .button, .receipt-actions, .receipt-actions .button, [data-share-post] { width: 100%; }
   .assurance { font-size: .8125rem; line-height: 1.6; text-align: center; text-wrap: balance; }
   .desk { padding: 1.5rem .6rem 2rem; }
-  .guide { margin-bottom: 1rem; padding: .9rem 1.25rem; font-size: .875rem; }
+  .reception { gap: .75rem; margin-bottom: 1.25rem; }
+  .guide { padding: .8rem 1rem; font-size: .8125rem; }
+  .ticket { width: 7rem; padding-inline: .4em; font-size: .6875rem; }
   .paper { padding: 2.5rem 1.25rem; }
   main > .paper { margin-inline: .6rem; }
   .row { grid-template-columns: 1fr; row-gap: .25rem; margin-top: 1.75rem; }
   .choices { justify-content: space-between; gap: 0; }
   .choice { min-width: 5rem; padding: 0 .5rem; }
   :lang(en) .choice { font-size: .875rem; }
-  .choice:not(:last-child)::after { content: none; }
+  .choice:has(+ .choice)::after { content: none; }
   .private { margin-bottom: 1.75rem; padding: .7rem .75rem; }
   .private strong { font-size: .875rem; }
   .private span { font-size: .8125rem; }
-  .period span { display: flex; align-items: baseline; gap: .6rem; white-space: nowrap; }
+  .period > span { display: flex; align-items: baseline; gap: .6rem; white-space: nowrap; }
   .paper .period input { flex: 1; width: auto; min-width: 0; max-width: none; }
   .receipt { grid-template-columns: 1fr; justify-items: center; margin: 2rem -1.25rem -2.5rem; padding: 2rem 1.25rem; text-align: center; }
   .receipt-actions { justify-content: center; }
@@ -234,6 +228,7 @@ a.button:not([href]) { opacity: .5; pointer-events: none; }
   .board { grid-template-columns: 1fr; padding-block: 3rem; }
 }
 @media (max-width: 22.5rem) {
+  .reception { flex-direction: column; align-items: flex-end; }
   .site-header { gap: .5rem; }
   .logo { gap: .4rem; font-size: .9375rem; }
   .logo img { width: 34px; height: 34px; }

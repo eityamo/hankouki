@@ -130,27 +130,22 @@ export function formBody(t, { assets, locale, site }) {
   const c = t.counter;
   const a = t.activemodel.attributes.records_form;
   const label = (k) => `<label class="item" for="${k}">${esc(a[k])}</label>`;
-  const choices = (k) => `<fieldset class="row">
+  // 記入例（真顔のボケ）。日付や選択肢の欄には placeholder を出せないので、欄の下に添える
+  const example = (k) => `<p class="hint" id="${k}-example">${esc(c.example)}<span>${esc(c[`sample_${k}`])}</span></p>`;
+  const choices = (k) => `<fieldset class="row"${c[`sample_${k}`] ? ` aria-describedby="${k}-example"` : ""}>
       <legend class="item">${esc(a[k])}</legend>
       <div class="choices">
         ${["necessary", "unnecessary", "consultation"].map((v, i) => `<label class="choice"><input type="radio" name="${k}" value="${v}" required><span>${esc(n[v])}</span><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${circleFor(k, i)}"/></svg></label>`).join("\n        ")}
+        ${c[`sample_${k}`] ? example(k) : ""}
       </div>
     </fieldset>`;
   const note = (s) => `<li>${esc(s.replace(/^※\s*/, ""))}</li>`;
   return `<section class="counter">
-  <div class="sign">
-    <span class="sign-number">3</span>
-    <p><strong>${esc(c.window)}</strong><span>${esc(c.window_task)}</span></p>
-  </div>
   <div class="counter-head">
     <h1>${phrases(c.headline)}</h1>
   </div>
   <div class="counter-scene">
     ${scene(t)}
-    <dl class="ticket">
-      <div><dt>${esc(c.ticket)}</dt><dd class="ticket-number">014</dd></div>
-      <div><dt>${esc(c.waiting)}</dt><dd>${esc(c.waiting_count)}</dd></div>
-    </dl>
   </div>
   <div class="counter-action">
     <a class="button" href="#form">${esc(c.cta)}</a>
@@ -159,8 +154,19 @@ export function formBody(t, { assets, locale, site }) {
 </section>
 
 <section class="desk">
-  <p class="guide">${esc(c.lead)} ${esc(c.unofficial)}</p>
-  <form data-pdf-form class="paper" id="form">
+  <div class="reception">
+    <p class="guide">${esc(c.lead)} ${esc(c.unofficial)}</p>
+    <dl class="ticket">
+      <div><dt>${esc(c.ticket)}</dt><dd class="ticket-number">014</dd></div>
+      <div><dt>${esc(c.waiting)}</dt><dd>${esc(c.waiting_count)}</dd></div>
+    </dl>
+  </div>
+  <div id="form">
+  <div class="sign">
+    <span class="sign-number">3</span>
+    <p><strong>${esc(c.window)}</strong><span>${esc(c.window_task)}</span></p>
+  </div>
+  <form data-pdf-form class="paper">
     <p class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg><span><strong>${esc(c.private)}</strong> ${esc(c.private_detail)}</span></p>
     <h2>${esc(n.form_title)}</h2>
     <p class="paper-date" data-today></p>
@@ -187,13 +193,17 @@ export function formBody(t, { assets, locale, site }) {
     <div class="row">
       ${label("fromdate")}
       <div class="period">
-        <span><input type="date" id="fromdate" name="fromdate" required> ${esc(n.from)}</span>
+        <span><input type="date" id="fromdate" name="fromdate" aria-describedby="fromdate-example" required> ${esc(n.from)}</span>
         <span><input type="date" id="todate" name="todate" aria-label="${esc(a.todate)}" required> ${esc(n.to)}</span>
+        ${example("fromdate")}
       </div>
     </div>
     <div class="row">
       ${label("yourname")}
-      <input type="text" id="yourname" name="yourname" placeholder="${esc(n.name_placeholder)}" maxlength="10" autocomplete="off" required>
+      <div>
+        <input type="text" id="yourname" name="yourname" placeholder="${esc(n.name_placeholder)}" maxlength="10" autocomplete="off" aria-describedby="yourname-example" required>
+        ${example("yourname")}
+      </div>
     </div>
     ${choices("getup")}
     ${choices("cleanup")}
@@ -233,6 +243,7 @@ export function formBody(t, { assets, locale, site }) {
     </section>
     </div>
   </form>
+  </div>
 </section>
 
 <section class="board">
