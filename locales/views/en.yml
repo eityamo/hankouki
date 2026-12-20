@@ -2,6 +2,7 @@ en:
   defaults: ##共通で使える
     site: "REBELLION NOTICE"
     title: "LITTLE REBELLION"
+    top_title: "Rebellion Notice | Free printable form for a rebellious phase" ##トップの <title>
     description: "Before you rebel, file the form. Enter a name and dates to make a Rebellion Notice as a PDF or an image. Free, no sign-up, and nothing you enter is sent anywhere."
     english: "English"
     chinese: "Chinese"
@@ -9,7 +10,7 @@ en:
     footer: "© %{year} REBELLION NOTICE"
     terms: "Terms and condition"
     privacy: "Privacy"
-    x: "Developer on X"
+    x: "Contact (developer on X)"
     pdf_error: "Failed to generate PDF. Please try again."
     error_404_title: "Page not found"
     error_404_message: "The page you were looking for doesn't exist or may have been moved."
@@ -27,8 +28,9 @@ en:
     window: "Rebellion Office"
     window_task: "Start, extend or shorten a rebellion"
     headline: "Want to rebel?|File the form first."
-    lead: "A Rebellion Notice tells your family that your rebellious phase is about to begin. Fill it in, print it, and hand it to your parents."
+    lead: "A Rebellion Notice tells your family that your rebellious phase is about to begin. Fill it in to get a PDF and an image, then print it and hand it to your parents."
     cta: "Fill in the form"
+    assurance: "Free, no sign-up. Made for family fun; this is not a real government form."
     ticket: "Your number"
     waiting: "People waiting"
     waiting_count: "0"

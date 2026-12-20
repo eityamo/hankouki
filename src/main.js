@@ -1,6 +1,9 @@
 import { messages } from "virtual:messages";
 import { formatDate, localDate } from "./dates.js";
 
+// 画面用の書体を有効にする（media="print" で読み込み、最初の描画を待たせない）
+document.querySelector("link[data-fonts]").media = "all";
+
 const root = document.documentElement;
 const locale = root.lang;
 

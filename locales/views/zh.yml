@@ -2,6 +2,7 @@ zh:
   defaults: ##共通で使える
     site: "獨立宣言"
     title: "獨立宣言"
+    top_title: "獨立宣言｜免费制作叛逆期申报书（PDF、图片）" ##トップの <title>
     description: "叛逆之前，请先提交申报。只需填写名字和日期，即可生成《獨立宣言》的 PDF 和图片。免费，无需注册，填写的内容不会被发送到任何地方。"
     english: "English"
     chinese: "Chinese"
@@ -9,7 +10,7 @@ zh:
     footer: "© %{year} 獨立宣言"
     terms: "服务条款"
     privacy: "隐私政策"
-    x: "开发者 X"
+    x: "联系我们（开发者的 X）"
     pdf_error: "PDF 生成失败。请再试一次。"
     error_404_title: "页面未找到"
     error_404_message: "您要查找的页面不存在或已被移动。"
@@ -27,8 +28,9 @@ zh:
     window: "叛逆期科"
     window_task: "叛逆期的开始、延长、缩短"
     headline: "想叛逆？|请先提交申报。"
-    lead: "这份申报书用来告诉家人：你的叛逆期即将开始。填写、打印，然后交给父母。"
+    lead: "这份申报书用来告诉家人：你的叛逆期即将开始。填写后即可生成 PDF 和图片，打印出来交给父母吧。"
     cta: "填写申报书"
+    assurance: "免费，无需注册。这是供家人一起娱乐的文书，并非真实的政府手续。"
     ticket: "受理号码"
     waiting: "等候人数"
     waiting_count: "0人"

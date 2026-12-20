@@ -1,6 +1,8 @@
 import { circleFor } from "../src/circles.js";
 // 静的ページのテンプレート
 export const LOCALES = { ja: "JP", en: "EN", zh: "中" };
+// 画面用の書体。CSS が大きいので、描画を止めずに読み込み、main.js が有効にする
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Yomogi&family=Yuji+Syuku&display=swap";
 const OG_LOCALE = { ja: "ja_JP", en: "en_US", zh: "zh_CN" };
 const KEYWORDS = "反抗期 PDF, 反抗期 反抗期届, 反抗期 ソフト, 反抗期 届け、反抗期, REBELLION NOTICE, LITTLE REBELLION, notification, a rebellion period, 叛乱通知";
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -21,7 +23,7 @@ function header(t, locale, path) {
       ? `<span aria-current="true">${LOCALES[l]}</span>`
       : `<a href="/${l}${path}" hreflang="${l}">${LOCALES[l]}</a>`);
   return `<header class="site-header">
-  <a href="/${locale}" class="logo"><img src="/images/children_crossing.png" alt="" width="44" height="44">${esc(t.records.new.title)}</a>
+  <a href="/${locale}" class="logo"><img src="/images/icon-192.png" alt="" width="44" height="44">${esc(t.records.new.title)}</a>
   <nav aria-label="Language">${nav.join("")}</nav>
 </header>`;
 }
@@ -39,16 +41,36 @@ function footer(t, locale, site) {
 </footer>`;
 }
 
+// 言語版の一覧。どの言語にも当てはまらない人には英語版を案内する
+const languageUrls = (site, path = "") => [...Object.keys(LOCALES).map((l) => [l, `${site.url}/${l}${path}`]), ["x-default", `${site.url}/en${path}`]];
+
+// 検索に載せるのは各言語のトップだけ（規約などは noindex）
+export const sitemap = (site) => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${Object.keys(LOCALES).map((l) => `  <url>
+    <loc>${site.url}/${l}</loc>
+${languageUrls(site).map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`).join("\n")}
+  </url>`).join("\n")}
+</urlset>
+`;
+
+export const robots = (site) => `User-agent: *
+Allow: /
+
+Sitemap: ${site.url}/sitemap.xml
+`;
+
 export function page({ t, locale, path, title, body, site, assets, noindex, canonical = `/${locale}${path}` }) {
   const d = t.defaults;
   const url = site.url + canonical;
   const image = `${site.url}/images/ogp-${locale}.png`;
   const jsonLd = {
-    "@context": "https://schema.org", "@type": "WebApplication", name: d.site, description: d.description, url: site.url,
+    "@context": "https://schema.org", "@type": "WebApplication", name: d.site, description: d.description, url, image,
     applicationCategory: "EntertainmentApplication", operatingSystem: "All",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" }, inLanguage: Object.keys(LOCALES),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" }, isAccessibleForFree: true, inLanguage: locale,
+    author: { "@type": "Person", name: site.twitterHandle.slice(1), url: site.xUrl },
   };
-  const alternates = noindex ? "" : Object.keys(LOCALES).map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${l}${path}">`).join("\n    ");
+  const alternates = noindex ? "" : languageUrls(site, path).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}">`).join("\n    ");
   return `<!DOCTYPE html>
 <html lang="${locale}"${site.ga ? ` data-ga="${esc(site.ga)}"` : ""}>
   <head>
@@ -60,8 +82,8 @@ export function page({ t, locale, path, title, body, site, assets, noindex, cano
     <meta name="keywords" content="${esc(KEYWORDS)}">
     ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
     ${alternates}
-    <link rel="icon" href="/images/children_crossing.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/children_crossing.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/images/icon-192.png">
     <link rel="manifest" href="/manifest.json">
     <meta property="og:site_name" content="${esc(d.site)}">
     <meta property="og:title" content="${esc(t.ogp.title)}">
@@ -80,8 +102,12 @@ export function page({ t, locale, path, title, body, site, assets, noindex, cano
     <meta name="twitter:image" content="${image}">
     <meta name="twitter:image:alt" content="${esc(t.ogp.image_alt)}">
     <meta name="twitter:site" content="${esc(site.twitterHandle)}">
-    <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>
+    ${noindex ? "" : `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="${assets.css}">
+    <link rel="stylesheet" href="${esc(FONT_CSS)}" media="print" data-fonts>
+    <noscript><link rel="stylesheet" href="${esc(FONT_CSS)}"></noscript>
     <script type="module" src="${assets.js}"></script>
     ${site.ga ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(site.ga)}"></script>` : ""}
   </head>
@@ -97,6 +123,7 @@ export function page({ t, locale, path, title, body, site, assets, noindex, cano
 // X の投稿画面を、文面と URL を入れた状態で開く
 export const postUrl = (t, locale, site) => `https://x.com/intent/post?${new URLSearchParams({ text: t.share.text, url: `${site.url}/${locale}` })}`;
 
+// 結果欄のリンクの行き先は main.js が入れる。#form は、隠れている間の仮の値
 export function formBody(t, { assets, locale, site }) {
   const s = t.share;
   const n = t.records.new;
@@ -120,6 +147,7 @@ export function formBody(t, { assets, locale, site }) {
       <h1>${phrases(c.headline)}</h1>
       <p class="lead">${esc(c.lead)}</p>
       <a class="button" href="#form">${esc(c.cta)}</a>
+      <p class="assurance">${esc(c.assurance)}</p>
     </div>
     <dl class="ticket">
       <div><dt>${esc(c.ticket)}</dt><dd class="ticket-number">014</dd></div>
@@ -150,7 +178,7 @@ export function formBody(t, { assets, locale, site }) {
           <input type="text" id="stamp" name="stamp" placeholder="${esc(n.stamp_placeholder)}" maxlength="4" autocomplete="off" aria-describedby="stamp-hint">
           <p class="hint" id="stamp-hint">${esc(c.seal_hint)}</p>
         </div>
-        <div class="seal-box" aria-hidden="true">${esc(n.seal)}<div class="seal" data-seal data-length="0"><img src="${assets.fingerprint}" alt=""><span></span></div></div>
+        <div class="seal-box" aria-hidden="true">${esc(n.seal)}<div class="seal" data-seal data-length="0"><img src="${assets.fingerprint}" alt="" width="181" height="264"><span></span></div></div>
       </div>
     </div>
     <div class="row">
@@ -181,7 +209,7 @@ export function formBody(t, { assets, locale, site }) {
       <div>
         <p class="receipt-title">${esc(c.accepted_title)}</p>
         <p>${esc(c.accepted_body)}</p>
-        <p class="receipt-actions"><a class="button" data-pdf-link target="_blank">${esc(t.static.pdf_open)}</a><a class="button button-plain" data-pdf-link download="hankouki.pdf">${esc(t.static.pdf_download)}</a></p>
+        <p class="receipt-actions"><a class="button" href="#form" data-pdf-link target="_blank">${esc(t.static.pdf_open)}</a><a class="button button-plain" href="#form" data-pdf-link download="hankouki.pdf">${esc(t.static.pdf_download)}</a></p>
       </div>
     </div>
     <section class="share" data-share data-url="${site.url}/${locale}">
@@ -195,7 +223,7 @@ export function formBody(t, { assets, locale, site }) {
         <p class="share-warning" data-share-error role="alert" hidden>${esc(s.error)}</p>
         <div class="receipt-actions">
           <button type="button" class="button" data-share-send hidden>${esc(s.send)}</button>
-          <a class="button button-plain" data-share-save download="hankouki.png">${esc(s.save)}</a>
+          <a class="button button-plain" href="#form" data-share-save download="hankouki.png">${esc(s.save)}</a>
           <div data-share-post><a class="button button-plain" href="${esc(postUrl(t, locale, site))}" target="_blank" rel="noopener noreferrer">${esc(s.post)}</a><p class="hint">${esc(s.post_hint)}</p></div>
         </div>
       </div>
