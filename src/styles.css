@@ -59,15 +59,22 @@ main { flex: 1 0 auto; }
 .assurance { margin-top: .75rem; color: var(--muted); font-size: .875rem; }
 .lead { margin-top: 1rem; font-size: .9375rem; }
 
-/* 届を差し出す場面 */
+/* ドアの隙間から届を差し出す場面 */
 .scene { display: block; overflow: visible; clip-path: inset(0 -2rem); width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .scene .skin { fill: var(--paper); }
-.scene .top { fill: #4f8a75; }
-.scene .hair { fill: var(--ink); }
+.scene .sleeve { fill: #4f8a75; }
+.scene .frame { fill: #f0e6d2; }
+.scene .gap { fill: var(--ink); }
+.scene .door { fill: #b87a45; }
+.scene .panel { fill: #a96c39; stroke-width: 4; }
+.scene .knob { fill: var(--yellow); stroke-width: 5; }
+.scene .tray { fill: #7d4a22; }
+.scene .soup { fill: var(--red); }
 .scene .thin { stroke-width: 5; }
-.scene .dot { fill: var(--ink); stroke: none; }
-.scene .blush { fill: #f3b5a8; stroke: none; }
-.scene .blush-line { stroke: var(--red); stroke-width: 3; }
+.door-sign rect { fill: var(--paper); stroke-width: 5; }
+.door-sign text { fill: var(--red); stroke: none; font-size: 35px; font-weight: 700; text-anchor: middle; }
+:lang(en) .door-sign text { font-size: 20px; }
+:lang(zh) .door-sign text { font-size: 28px; }
 .notice rect { fill: var(--paper); stroke-width: 5; }
 .notice path { stroke: var(--rule); stroke-width: 1.5; }
 .notice text { fill: var(--ink); stroke: none; }
@@ -199,7 +206,7 @@ a.button:not([href]) { opacity: .5; pointer-events: none; }
   .sign strong { font-size: 1.125rem; }
   .counter h1, :lang(en) .counter h1 { margin: .9rem 0 .75rem; font-size: min(1.625rem, 6.7vw); line-height: 1.35; }
   .counter h1 .phrase { display: inline-block; }
-  .counter-scene { margin-inline: -1.25rem; border-bottom: 8px solid #7d4a22; }
+  .counter-scene { justify-self: center; width: min(100% + 2.5rem, 26rem); margin-inline: -1.25rem; border-bottom: 8px solid #7d4a22; }
   .scene { overflow: hidden; clip-path: none; }
   .counter-action { padding: 1rem 0 2.5rem; }
   .counter-action .button { width: 100%; }
