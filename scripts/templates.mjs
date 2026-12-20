@@ -72,7 +72,7 @@ export function page({ t, locale, path, title, body, site, assets, noindex, cano
   };
   const alternates = noindex ? "" : languageUrls(site, path).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}">`).join("\n    ");
   return `<!DOCTYPE html>
-<html lang="${locale}"${site.ga ? ` data-ga="${esc(site.ga)}"` : ""}>
+<html lang="${locale}">
   <head>
     <meta charset="UTF-8">
     <title>${esc(title)}</title>
@@ -109,7 +109,6 @@ export function page({ t, locale, path, title, body, site, assets, noindex, cano
     <link rel="stylesheet" href="${esc(FONT_CSS)}" media="print" data-fonts>
     <noscript><link rel="stylesheet" href="${esc(FONT_CSS)}"></noscript>
     <script type="module" src="${assets.js}"></script>
-    ${site.ga ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(site.ga)}"></script>` : ""}
   </head>
   <body>
     ${header(t, locale, path)}
@@ -264,11 +263,6 @@ export function articlesBody(a) {
   <p class="closing">${a.closing}</p>
   <p>${a.enacted_date}</p>
 </article>`;
-}
-
-// アクセス解析の条は、そのビルドで Google アナリティクスを使うかどうかに合わせる
-export function privacyBody(a, site) {
-  return articlesBody({ ...a, article4_body: site.ga ? a.article4_ga_html : a.article4_none });
 }
 
 export function notFoundBody(t, locale) {

@@ -141,8 +141,7 @@ zh:
       article3_body: "在显示本服务的页面以及生成 PDF 或图片时，会发生以下通信。这些通信均不包含您填写的内容本身。"
       article3_items_html: "<li>Cloudflare：本服务通过 Cloudflare, Inc. 的 Cloudflare Pages 提供。访问时，该公司可能会记录 IP 地址、日期时间、浏览的 URL、浏览器和设备类型、通信错误等信息。</li><li>PDF 和图片所用的字体：本服务会根据所用文字，从本服务的托管方（Cloudflare）加载拆分后的字体文件。托管方可能会从所加载的文件得知您填写的文字属于哪些字符范围。</li><li>Google Fonts：页面显示使用 Google LLC 提供的字体。加载时，IP 地址、浏览器类型等信息会传递给该公司。由于字体会根据页面上显示的文字（包括您正在输入的文字）加载，该公司还可能得知这些文字属于哪些字符范围。</li>"
       article4_title: "第4条（访问分析）"
-      article4_none: "本方未在本服务中使用访问分析工具。" ##GA_TRACKING_ID を指定しないビルドで表示
-      article4_ga_html: "为了解使用情况，本方使用 Google LLC 的「Google Analytics」。Google Analytics 通过 Cookie 等方式收集浏览的页面、浏览时间、来源页面、浏览器和设备类型、大致地区等信息。表单中填写的内容不会被发送。<br>您可以在浏览器设置中禁用 Cookie，以拒绝通过 Cookie 进行的收集。" ##GA_TRACKING_ID を指定したビルドで表示
+      article4_body_html: "为了解使用情况，本方使用 Cloudflare, Inc. 的「Cloudflare Web Analytics」。浏览的页面、来源页面、浏览器、操作系统和设备类型、国家、页面加载时间等信息会发送给该公司，本方查看其汇总结果。<br>Cloudflare Web Analytics 不使用 Cookie 或本地存储，也不会跟踪个人。您在表单中填写的内容以及生成的 PDF 和图片不会被发送。"
       article5_title: "第5条（信息的使用目的）"
       article5_body: "对于前两条所述信息中本方能够查看的部分，本方仅用于提供和维护本服务、应对故障和非法访问，以及了解和改善使用情况。"
       article6_title: "第6条（向第三方提供）"

@@ -5,6 +5,14 @@ import { parse } from "yaml";
 export const ROOT = fileURLToPath(new URL("..", import.meta.url));
 export const FONTS = `${ROOT}.cache/fonts`;
 
+// cloudflareinsights.com の 2 つは Cloudflare Web Analytics 用（計測のスクリプトは、管理画面で有効にすると配信時に入る）。
+// スクリプトの URL には版の番号が付くことがあるので、パスは指定しない
+export const CSP = [
+  "default-src 'self'", "script-src 'self' https://static.cloudflareinsights.com", "style-src 'self' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com", "img-src 'self'", "connect-src 'self' https://cloudflareinsights.com",
+  "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
+].join("; ");
+
 // locales/ の翻訳ファイルを 1 つにまとめて読む
 export function loadLocale(locale) {
   const merge = (a, b) => {

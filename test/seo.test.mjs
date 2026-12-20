@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { loadLocale } from "../scripts/common.mjs";
 import { formBody, page, robots, sitemap } from "../scripts/templates.mjs";
 
-const site = { url: "https://example.com", ga: "", twitterHandle: "@x", xUrl: "https://x.com/x" };
+const site = { url: "https://example.com", twitterHandle: "@x", xUrl: "https://x.com/x" };
 const LOCALES = ["ja", "en", "zh"];
 
 for (const locale of LOCALES) {

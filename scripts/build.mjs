@@ -3,13 +3,12 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
-import { FONTS, loadLocale, pdfStrings, ROOT, uiMessages } from "./common.mjs";
-import { articlesBody, formBody, LOCALES, notFoundBody, page, privacyBody, robots, sitemap } from "./templates.mjs";
+import { CSP, FONTS, loadLocale, pdfStrings, ROOT, uiMessages } from "./common.mjs";
+import { articlesBody, formBody, LOCALES, notFoundBody, page, robots, sitemap } from "./templates.mjs";
 
 const DIST = `${ROOT}dist`;
 const site = {
   url: (process.env.SITE_URL || "https://hankouki.pages.dev").replace(/\/$/, ""),
-  ga: process.env.GA_TRACKING_ID || "",
   twitterHandle: "@eityamo",
   xUrl: "https://x.com/eityamo",
 };
@@ -79,7 +78,7 @@ for (const [locale, t] of Object.entries(locales)) {
   write(`${locale}.html`, top);
   if (locale === "ja") write("index.html", top);
   write(`${locale}/terms.html`, page({ ...base, path: "/terms", title: `${d.terms} | ${d.title}`, body: articlesBody(t.records.terms), noindex: true }));
-  write(`${locale}/privacy_policy.html`, page({ ...base, path: "/privacy_policy", title: `${d.privacy} | ${d.title}`, body: privacyBody(t.records.privacy_policy, site), noindex: true }));
+  write(`${locale}/privacy_policy.html`, page({ ...base, path: "/privacy_policy", title: `${d.privacy} | ${d.title}`, body: articlesBody(t.records.privacy_policy), noindex: true }));
   const notFound = page({ ...base, path: "", title: `404 | ${d.title}`, body: notFoundBody(t, locale), noindex: true });
   write(`${locale}/404.html`, notFound);
   if (locale === "ja") write("404.html", notFound);
@@ -91,14 +90,8 @@ write("_redirects", `/records / 301
 /terms /ja/terms 301
 /privacy_policy /ja/privacy_policy 301
 `);
-const csp = [
-  "default-src 'self'", "script-src 'self' https://www.googletagmanager.com", "style-src 'self' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com", "img-src 'self' https://www.googletagmanager.com",
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
-  "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
-].join("; ");
 write("_headers", `/*
-  Content-Security-Policy: ${csp}
+  Content-Security-Policy: ${CSP}
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 /assets/*

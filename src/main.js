@@ -14,13 +14,6 @@ if (wanted in messages && wanted !== locale) {
   location.replace(`/${wanted}${page}`);
 }
 
-if (root.dataset.ga) {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag("js", new Date());
-  window.gtag("config", root.dataset.ga);
-}
-
 for (const el of document.querySelectorAll("[data-year]")) el.textContent = new Date().getFullYear();
 
 const form = document.querySelector("form[data-pdf-form]");
