@@ -2,159 +2,78 @@
 
 ## プロジェクト概要
 
-反抗期届け — フォーム入力からPDF（反抗期届け）を生成するRailsアプリ。
-多言語対応（ja / en / zh）。認証なし・ステートレスな構成。
+反抗期届け — フォーム入力から PDF（反抗期届け）を生成する静的サイト。多言語対応（ja / en / zh）。
+Cloudflare Pages で公開（https://hankouki.pages.dev）。サーバー・DB・認証なし。PDF はブラウザ内で生成する。
 
 ## 技術スタック
 
-- Ruby 3.3.6 / Rails 8.1.x
-- importmap-rails + Tailwind CSS 4 (tailwindcss-rails)
-- Turbo (turbo-rails)
-- DB未使用（SQLite3 は dev/test 設定のみ、PostgreSQL は production 設定のみ）
-- PDF生成: Prawn / Prawn-Table
-- デプロイ: Cloudflare (Docker)
+- Node.js（ビルドのみ）/ esbuild / Tailwind CSS 4
+- PDF 生成: pdf-lib + @pdf-lib/fontkit
+- フォント分割: Python 3 + fonttools（`npm run fonts` が専用の仮想環境に入れる）
+- デプロイ: Cloudflare Pages（wrangler）
 
 ## 開発コマンド
 
 ```bash
-# サーバー起動
-bin/rails server                  # localhost:3000
-bin/rails tailwindcss:watch       # Tailwind CSS ビルド（別ターミナル、開発時）
-
-# テスト
-bin/rails test                    # Minitest
-
-# コンソール
-bin/rails console                 # pry-rails
-
-# ルート確認
-bin/rails routes
-
-# アセット
-bin/rails assets:precompile
-bin/rails tailwindcss:build       # Tailwind CSS ビルド（単発）
+npm ci
+npm run fonts    # PDF 用フォントを .cache/ に生成（初回と、PDF の固定文言を変えたとき）
+npm run dev      # ローカル確認
+npm run build    # dist/ に出力
+npm test         # node:test
+npm run deploy   # ビルド・テスト後に本番へ公開
 ```
 
-## 静的サイト版（site/）
+## ディレクトリ構成
 
-Cloudflare Pages で公開する版。Rails とは独立した Node.js プロジェクトで、PDF はブラウザ内で生成する（詳細は `site/README.md`）。
-
-```bash
-cd site && npm ci && npm run build && npm test
 ```
-
-- 翻訳と画像は Rails 版と共用（`config/locales`・`app/assets`）。PDF のレイアウトを変えるときは両方を直す
+scripts/
+  build.mjs         # dist/ を生成（HTML・JS・CSS・_headers・_redirects）
+  templates.mjs     # ページの HTML
+  build-fonts.py    # フォントを文字コードごとに分割
+src/
+  main.js           # フォームの動作
+  generate.js       # 送信時に読み込む PDF 生成の入口
+  layout.js         # PDF の配置計算（ハンコを含む）
+  pdf.js            # フォントの読み分けと PDF 出力
+locales/            # 翻訳（{lang}.yml / views/ / attributes/）
+public/             # そのまま配信するファイル
+fonts/              # 分割前の元フォント
+test/fixtures/rails-draw-ops.json  # 旧 Rails 版の描画命令（PDF の正解データ）
+docs/               # 仕様書・ADR・TODO
+```
 
 ## 注意事項
 
-- Rails 版に Node.js は不要（importmap + tailwindcss-rails はNode非依存）。`site/` のみ Node.js を使う
-- `Procfile` / `Procfile.dev` は存在しない。サーバーとTailwind watchは別ターミナルで起動する
-- テストはMinitest（80件）
-
-## ディレクトリ構成（主要部分）
-
-```
-app/
-  controllers/
-    application_controller.rb   # ロケール管理
-    records_controller.rb       # フォーム表示・PDF生成
-  forms/
-    records_form.rb             # バリデーション付きフォームオブジェクト
-  views/records/                # フォーム・利用規約・プライバシーポリシー
-  javascript/
-    application.js              # importmap エントリーポイント
-  assets/
-    tailwind/application.css    # Tailwind CSS エントリーポイント
-lib/pdf/
-  notification_pdf/post_pdf.rb  # PDF生成ロジック (Prawn)
-config/
-  importmap.rb                  # JavaScript モジュールのピン設定
-  locales/                      # i18n翻訳ファイル (ja/en/zh)
-test/
-  controllers/                  # コントローラテスト
-  forms/                        # フォームオブジェクトテスト
-  helpers/                      # ヘルパーテスト
-  integration/                  # ルーティングテスト
-  lib/pdf/                      # PDF生成テスト
-docs/
-  specs/                        # 機能仕様書
-  decisions/                    # ADR
-  TODO.md                       # やり残し課題一覧
-```
+- `layout.js` は旧 Rails 版（Prawn）の描画位置と一致することをテストしている。レイアウトを意図的に変えるときは正解データも更新する
+- 座標は PDF の左下が原点
+- 位置のテストだけでは字形の欠けに気付けない。PDF を変えたら画像にして目視も行う
+- `build-fonts.py` の `glyf.padding = 4` は消さない（pdf-lib のサブセット化で文字が消える）
+- CSP でインラインスクリプトは禁止。JS は `src/` に書く
 
 ## コーディング規約
 
-- コミットメッセージ・コメントは日本語OK
-- ビューのインデントはタブ（既存コードに合わせる）
-- Rubyコードはスペース2つインデント
+- コミットメッセージ・コメントは日本語 OK
+- インデントはスペース 2 つ（Python は 4 つ）
 
 ## 境界線
 
 ### 常に実行
-- `bin/rails test` を通すこと（テストが存在する場合）
-- `bin/rails tailwindcss:build` が成功すること
-- 3言語（ja/en/zh）の翻訳キーを揃えること
+- `npm run build` と `npm test` を通すこと
+- 3 言語（ja/en/zh）の翻訳キーを揃えること（日本語を先に書く）
 
 ### 要確認（人間の承認を得てから実行）
-- DBスキーマ変更（マイグレーション追加）
-- gem の追加・削除
-- ルーティング変更
-- Dockerfile / Cloudflare デプロイ設定の変更
+- npm パッケージの追加・削除
+- URL の変更、`npm run deploy`、Cloudflare の設定変更
 
 ### 禁止
-- `.env`、credentials、シークレットのコミット
-- `vendor/` の直接編集
-- `Gemfile.lock` の手動編集
-- 既存APIの破壊的変更（URLパス変更等）
-
-## コードパターン
-
-### フォームオブジェクト（app/forms/）
-```ruby
-class XxxForm
-  include ActiveModel::Model
-  include ActiveModel::Attributes
-  include ActiveModel::Validations
-  # attribute / validates を定義
-end
-```
-
-### PDF生成（lib/pdf/）
-```ruby
-# lib/pdf/notification_pdf/xxx_pdf.rb
-module NotificationPdf
-  class XxxPdf
-    def initialize(form)
-      @form = form
-    end
-    def render
-      # Prawn::Document で PDF 生成
-    end
-  end
-end
-```
-
-### Turbo + バイナリレスポンス
-PDFなどバイナリを返すフォームには必ず `data: { turbo: false }` を付ける。
-Turbo はデフォルトで fetch 送信するため、バイナリレスポンスを正しく処理できない。
-
-## i18n 規約
-
-- 基準言語: **ja**（日本語を先に書き、en/zh を揃える）
-- ファイル構成:
-  - `config/locales/{ja,en,zh}.yml` — 汎用翻訳
-  - `config/locales/views/{ja,en,zh}.yml` — ビュー固有の翻訳
-  - `config/locales/activerecord/{ja,en,zh}.yml` — モデル属性名
-- キー命名: Rails 規約に従う（`{モデル名/コントローラ名}.{アクション名}.{キー名}`）
-- ロケール切替: URLパラメータ `?locale=xx`（ApplicationController#set_locale）
+- `.env`、シークレットのコミット（公開リポジトリ）
+- `package-lock.json` の手動編集
+- 既存 URL を壊す変更
 
 ## 関連ドキュメント
 
-- `docs/AI_DEVELOPMENT_WORKFLOW.md` — AI駆動開発ワークフロー（SDD / ハーネスエンジニアリング）
+- `docs/AI_DEVELOPMENT_WORKFLOW.md` — AI 駆動開発ワークフロー
 - `docs/specs/` — 機能仕様書（TEMPLATE.md あり）
-- `docs/decisions/` — ADR（Architecture Decision Records）
+- `docs/decisions/` — ADR
 
-## デプロイ
-
-- デプロイ先: Cloudflare
-- リモート: `origin` → GitHub (`eityamo/Notification`)
+リモート: `origin` → GitHub (`eityamo/hankouki`)

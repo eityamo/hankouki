@@ -1,5 +1,7 @@
 # CSP (Content Security Policy) 定義スペック
 
+> **廃止（2026-12-20）**: 旧 Rails 版の仕様。現在の構成は ADR-002 を参照。
+
 ## 目的
 
 `csp_meta_tag` が出力されているがポリシー未定義のため、適切な CSP を設定して XSS 等の攻撃を緩和する。

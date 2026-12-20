@@ -87,7 +87,7 @@ hankouki-todoke/
 |---|---|---|
 | **Outcomes** | 完了条件 | 「ユーザーがPDFをダウンロードできる」 |
 | **Scope** | 範囲内/範囲外 | 範囲外: 認証機能 |
-| **Constraints** | 技術的制約 | Rails 7.1, Prawn, Cloudflare |
+| **Constraints** | 技術的制約 | pdf-lib, Tailwind CSS 4, Cloudflare Pages |
 | **Prior Decisions** | 既決事項 | ADR参照 |
 | **Tasks** | タスク分解 | フェーズ1: モデル、フェーズ2: ビュー |
 | **Verification** | 検証基準 | テストケース、エッジケース |
@@ -95,8 +95,8 @@ hankouki-todoke/
 #### 境界線の3層分類
 
 ```markdown
-✅ 常に実行: bin/rails test を通すこと
-⚠️ 要確認: DBスキーマ変更、gem追加
+✅ 常に実行: npm test を通すこと
+⚠️ 要確認: npm パッケージ追加、URL 変更
 🚫 禁止:   .env のコミット、vendor/ の直接編集
 ```
 
@@ -112,7 +112,7 @@ hankouki-todoke/
 [なぜこの機能が必要か]
 
 ## 技術スタック・制約
-- Rails 7.1.x / Ruby 3.3.6
+- 静的サイト（Cloudflare Pages）/ pdf-lib / Tailwind CSS 4
 - [追加の制約]
 
 ## スコープ
@@ -167,7 +167,7 @@ Plan Mode での確認項目:
 - Files to Modify: app/controllers/records_controller.rb, ...
 - Implementation Notes: 既存の records#new パターンに従う
 - Acceptance Criteria:
-  - [ ] bin/rails test が全てパス
+  - [ ] npm test が全てパス
   - [ ] 既存機能に影響なし
 ```
 
@@ -183,8 +183,8 @@ Plan Mode での確認項目:
 
 | ゲート | コマンド | 目的 |
 |---|---|---|
-| テスト | `bin/rails test` | 回帰テスト |
-| Tailwind | `bin/rails tailwindcss:build` | CSSビルド確認 |
+| テスト | `npm test` | 回帰テスト |
+| Tailwind | `npm run build` | CSSビルド確認 |
 
 ### 4.4.5 Self-Review（AI自己レビュー）
 
@@ -228,8 +228,8 @@ PR説明に貼付できる構造化フォーマットで結果を出力する：
 
 #### 品質ゲート
 
-- [ ] `bin/rails test` が全てパスするか
-- [ ] `bin/rails tailwindcss:build` が成功するか
+- [ ] `npm test` が全てパスするか
+- [ ] `npm run build` が成功するか
 
 #### i18n
 
@@ -286,7 +286,7 @@ PR説明に貼付できる構造化フォーマットで結果を出力する：
 |---|---|
 | AIが同じミスを2回した時 | 注意事項に追記 |
 | 新しい規約が確立した時 | コーディング規約に追記 |
-| gem/ライブラリを追加した時 | 技術スタックに追記 |
+| ライブラリを追加した時 | 技術スタックに追記 |
 | ADRを作成した時 | ディレクトリ構成に反映 |
 
 #### 原則
@@ -325,7 +325,7 @@ AIはコード生成時にADRを参照し、過去の決定と矛盾しない実
 
 ### 小規模プロジェクトでの現実的な運用
 
-hankouki-todoke は認証なし・ステートレスな小規模Railsアプリであるため、
+hankouki-todoke は認証なし・ステートレスな小規模な静的サイトであるため、
 フルスケールのSDD/ハーネスエンジニアリングは過剰になりうる。以下の基準で判断する：
 
 | 変更の規模 | 推奨アプローチ |
