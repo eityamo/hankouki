@@ -1,5 +1,5 @@
 import { messages } from "virtual:messages";
-import { localDate } from "./dates.js";
+import { formatDate, localDate } from "./dates.js";
 
 const root = document.documentElement;
 const locale = root.lang;
@@ -20,10 +20,6 @@ if (root.dataset.ga) {
 
 for (const el of document.querySelectorAll("[data-year]")) el.textContent = new Date().getFullYear();
 
-document.getElementById("scroll-down")?.addEventListener("click", () => {
-  document.getElementById("form")?.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
 const form = document.querySelector("form[data-pdf-form]");
 if (form) setupForm(form);
 
@@ -37,6 +33,24 @@ function setupForm(form) {
 
   form.fromdate.value ||= localDate();
   form.todate.value ||= localDate(1);
+  form.querySelector("[data-today]").textContent = formatDate(localDate(), locale);
+
+  // 印鑑名に合わせて、PDF と同じ形のハンコをその場で押して見せる
+  const seal = form.querySelector("[data-seal]");
+  function showSeal() {
+    const chars = [...form.stamp.value.trim()].slice(0, 4);
+    if (seal.lastElementChild.textContent === chars.join("")) return;
+    seal.lastElementChild.textContent = chars.join("");
+    seal.dataset.length = chars.length;
+    seal.classList.remove("pressed");
+    void seal.offsetWidth; // アニメーションを最初からやり直す
+    seal.classList.add("pressed");
+  }
+  form.stamp.addEventListener("input", showSeal);
+  showSeal();
+  // 届出後に書き直したら、前の PDF は渡さない
+  form.addEventListener("input", () => { result.hidden = true; });
+
   // 入力を始めたら PDF ライブラリを先読みする（失敗しても送信時に再試行される）
   form.addEventListener("focusin", () => load().catch(() => {}), { once: true });
 
@@ -69,6 +83,7 @@ function setupForm(form) {
       if (url) URL.revokeObjectURL(url);
       url = URL.createObjectURL(blob);
       for (const a of result.querySelectorAll("a")) a.href = url;
+      result.querySelector("[data-stamp-date]").textContent = localDate().replaceAll("-", ".");
       result.hidden = false;
       result.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (e) {

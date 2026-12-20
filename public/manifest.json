@@ -4,7 +4,7 @@
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#6366f1",
+  "theme_color": "#d6e6dc",
   "icons": [
     {
       "src": "/images/children_crossing.png",

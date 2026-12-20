@@ -63,13 +63,13 @@ const js = await build({
 const entry = Object.entries(js.metafile.outputs).find(([, o]) => o.entryPoint?.endsWith("src/main.js"))[0];
 
 const css = execFileSync(`${ROOT}node_modules/.bin/tailwindcss`, ["-i", `${ROOT}src/styles.css`, "--minify"], { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] });
-const assets = { js: `/assets/${entry.split("/").pop()}`, css: `/assets/styles-${hash(css)}.css` };
+const assets = { fingerprint: fingerprintUrl, js: `/assets/${entry.split("/").pop()}`, css: `/assets/styles-${hash(css)}.css` };
 write(assets.css.slice(1), css);
 
 for (const [locale, t] of Object.entries(locales)) {
   const base = { t, locale, site, assets };
   const d = t.defaults;
-  const top = page({ ...base, path: "", title: `${d.site} | ${d.title}`, body: formBody(t) });
+  const top = page({ ...base, path: "", title: `${d.site} | ${d.title}`, body: formBody(t, assets) });
   write(`${locale}.html`, top);
   if (locale === "ja") write("index.html", top);
   write(`${locale}/terms.html`, page({ ...base, path: "/terms", title: `${d.terms} | ${d.title}`, body: articlesBody(t.records.terms), noindex: true }));
