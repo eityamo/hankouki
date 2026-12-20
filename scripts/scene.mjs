@@ -1,9 +1,12 @@
 // ファーストビューの絵。照れて目をそらした子が、見ている人に向けて届を両手で差し出す。
 // 座標は viewBox（640×500）。下端は食卓の縁で切れる。奥から CHILD → 届（文言は locales）→ HANDS の順に重ねる。
-// 絵を差し替えるときは CHILD と HANDS だけを入れ替える。色と線は styles.css の .scene（CSP のため style 属性は使えない）
+// 絵を差し替えるときは CHILD と HANDS だけを入れ替える（ARM と HAND は左右共通）。色と線は styles.css の .scene（CSP のため style 属性は使えない）
 import { esc } from "./templates.mjs";
 
-const CHILD = `<path class="top" d="M96 520C92 400 112 306 196 270C236 250 276 240 320 240C364 240 404 250 444 270C528 306 548 400 544 520Z"/>
+// 左側に描いたものを、右側にも反転して置く
+const both = (shape) => `<g>${shape}</g><g transform="translate(640 0) scale(-1 1)">${shape}</g>`;
+const ARM = `<path class="top" d="M200 284C160 300 114 372 102 412C94 442 114 456 146 446L142 408C138 410 136 407 139 400C150 376 168 356 188 342"/>`;
+const CHILD = `<path class="top" d="M172 520C164 420 166 326 204 290C240 262 280 252 320 252C360 252 400 262 436 290C474 326 476 420 468 520Z"/>
   <g transform="translate(215 -26)">
     <path class="skin" d="M80 226V280H134V222Z"/>
     <path class="top" d="M34 296C44 266 66 256 80 260C92 280 122 280 136 256C158 258 172 272 180 298Z"/>
@@ -17,12 +20,11 @@ const CHILD = `<path class="top" d="M96 520C92 400 112 306 196 270C236 250 276 2
     <path class="dot" d="M36 169H49A6.5 9 0 0 1 36 169ZM77 170H92A7.5 10 0 0 1 77 170Z"/>
     <path class="thin" d="M48 218C53 210 59 210 63 216C67 222 73 222 78 214"/>
   </g>
-  <path class="thin" d="M206 70C196 64 190 56 188 46M198 98C186 98 176 94 168 88"/>`;
+  <path class="thin" d="M206 70C196 64 190 56 188 46M198 98C186 98 176 94 168 88"/>
+  ${both(ARM)}`;
 
-const ARM = `<path class="top" d="M150 306C92 330 34 404 50 444C62 474 100 460 128 432L114 394C104 401 95 403 96 394C98 378 112 360 130 344"/>
-    <path class="skin" d="M114 390C128 380 142 376 154 380L178 384C190 388 188 402 176 402L158 402C166 410 164 424 154 430C142 438 128 438 118 434Z"/>`;
-const HANDS = `<g>${ARM}</g>
-  <g transform="translate(640 0) scale(-1 1)">${ARM}</g>`;
+const HAND = `<path class="skin" transform="translate(51 96) scale(.8)" d="M114 390C128 380 142 376 154 380L178 384C190 388 188 402 176 402L158 402C166 410 164 424 154 430C142 438 128 438 118 434Z"/>`;
+const HANDS = both(HAND);
 
 export function scene(t) {
   const c = t.counter;
@@ -31,10 +33,10 @@ export function scene(t) {
   return `<svg class="scene" viewBox="0 0 640 500" role="img" aria-label="${esc(c.scene_alt)}">
   ${CHILD}
   <g class="notice" transform="rotate(-2 320 380)">
-    <rect x="158" y="236" width="324" height="290"/>
-    <text x="320" y="280" class="notice-title">${esc(t.defaults.site)}</text>
-    <text x="172" y="257" class="notice-sample">${esc(c.sample)}</text>
-    ${rows.map(([label, value], i) => `<text x="198" y="${308 + i * 62}" class="notice-label">${esc(label)}</text><text x="198" y="${332 + i * 62}" class="notice-value">${esc(value)}</text><path d="M196 ${341 + i * 62}H444"/>`).join("\n    ")}
+    <rect x="184" y="236" width="272" height="290"/>
+    <text x="320" y="283" class="notice-title">${esc(t.defaults.site)}</text>
+    <text x="196" y="256" class="notice-sample">${esc(c.sample)}</text>
+    ${rows.map(([label, value], i) => `<text x="202" y="${308 + i * 62}" class="notice-label">${esc(label)}</text><text x="202" y="${332 + i * 62}" class="notice-value">${esc(value)}</text><path d="M200 ${341 + i * 62}H440"/>`).join("\n    ")}
   </g>
   ${HANDS}
 </svg>`;
