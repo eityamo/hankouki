@@ -21,7 +21,7 @@ npm run fonts    # PDF 用フォントを .cache/ に生成（初回と、PDF �
 
 ```bash
 npm run dev      # ビルドして Cloudflare Pages のローカル環境で確認
-npm run ogp      # OGP 画像を public/images/ に生成（ドアの絵や見出しを変えたとき。手元の Chrome を使う）
+npm run ogp      # OGP 画像を public/images/ に生成（届の見た目や見出しを変えたとき。手元の Chrome を使う）
 npm run build    # dist/ に出力
 npm test         # PDF の描画位置・字形・翻訳キーのテスト
 npm run deploy   # ビルド・テスト後に本番へ公開（要 npx wrangler login）
